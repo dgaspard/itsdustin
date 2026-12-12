@@ -3,9 +3,9 @@ export const CONFIG = {
   // Site Settings
   // ---------------------------------------------------------------------------
   site: {
-    url: "https://alexmercer.dev",
+    url: "https://dustingaspard.com",
     locale: "en_US",
-    twitterHandle: "@alexmercer_dev",
+    twitterHandle: "@dustingaspard",
   },
 
   // ---------------------------------------------------------------------------
@@ -23,7 +23,7 @@ export const CONFIG = {
   typography: {
     // Base font size as a percentage. 100 = browser default (16px).
     // 110 = 10% larger or 90 = 10% smaller, across all text, headings, and links simultaneously.
-    baseFontSize: 115,
+    baseFontSize: 112,
   },
 
   // ---------------------------------------------------------------------------
@@ -43,54 +43,53 @@ export const CONFIG = {
 
   // ---------------------------------------------------------------------------
   // Design Settings
-  // 1. Pick a theme at ui.shadcn.com/themes or generate one with a tool like tweakcn.com
-  // 2. Copy the CSS variables block
-  // 3. Paste into BELOW with the naming conversion already used
+  // CartoonDustin-forward palette: near-ink backgrounds, coral sweater reds,
+  // peach skin highlights — playful without the generic purple/cream tropes.
   // ---------------------------------------------------------------------------
 
   theme: {
-    radius: "0.625rem",
+    radius: "1rem",
 
     light: {
-      background: "oklch(1 0 0)",
-      foreground: "oklch(0.145 0 0)",
-      card: "oklch(1 0 0)",
-      cardForeground: "oklch(0.145 0 0)",
-      popover: "oklch(1 0 0)",
-      popoverForeground: "oklch(0.145 0 0)",
-      primary: "oklch(0.205 0 0)",
-      primaryForeground: "oklch(0.985 0 0)",
-      secondary: "oklch(0.97 0 0)",
-      secondaryForeground: "oklch(0.205 0 0)",
-      muted: "oklch(0.97 0 0)",
-      mutedForeground: "oklch(0.556 0 0)",
-      accent: "oklch(0.97 0 0)",
-      accentForeground: "oklch(0.205 0 0)",
-      destructive: "oklch(0.577 0.245 27.325)",
-      border: "oklch(0.922 0 0)",
-      input: "oklch(0.922 0 0)",
-      ring: "oklch(0.708 0 0)",
+      background: "oklch(0.97 0.018 70)",
+      foreground: "oklch(0.22 0.03 35)",
+      card: "oklch(0.99 0.01 70)",
+      cardForeground: "oklch(0.22 0.03 35)",
+      popover: "oklch(0.99 0.01 70)",
+      popoverForeground: "oklch(0.22 0.03 35)",
+      primary: "oklch(0.52 0.18 35)",
+      primaryForeground: "oklch(0.99 0.01 80)",
+      secondary: "oklch(0.93 0.035 55)",
+      secondaryForeground: "oklch(0.28 0.04 35)",
+      muted: "oklch(0.94 0.02 60)",
+      mutedForeground: "oklch(0.48 0.03 40)",
+      accent: "oklch(0.90 0.05 45)",
+      accentForeground: "oklch(0.28 0.05 35)",
+      destructive: "oklch(0.55 0.22 25)",
+      border: "oklch(0.88 0.025 55)",
+      input: "oklch(0.88 0.025 55)",
+      ring: "oklch(0.58 0.16 35)",
     },
 
     dark: {
-      background: "oklch(0.18 0 0)",
-      foreground: "oklch(0.985 0 0)",
-      card: "oklch(0.205 0 0)",
-      cardForeground: "oklch(0.985 0 0)",
-      popover: "oklch(0.205 0 0)",
-      popoverForeground: "oklch(0.985 0 0)",
-      primary: "oklch(0.922 0 0)",
-      primaryForeground: "oklch(0.205 0 0)",
-      secondary: "oklch(0.269 0 0)",
-      secondaryForeground: "oklch(0.985 0 0)",
-      muted: "oklch(0.269 0 0)",
-      mutedForeground: "oklch(0.708 0 0)",
-      accent: "oklch(0.269 0 0)",
-      accentForeground: "oklch(0.985 0 0)",
-      destructive: "oklch(0.704 0.191 22.216)",
-      border: "oklch(1 0 0 / 10%)",
-      input: "oklch(1 0 0 / 15%)",
-      ring: "oklch(0.556 0 0)",
+      background: "oklch(0.16 0.015 40)",
+      foreground: "oklch(0.96 0.02 80)",
+      card: "oklch(0.21 0.02 40)",
+      cardForeground: "oklch(0.96 0.02 80)",
+      popover: "oklch(0.21 0.02 40)",
+      popoverForeground: "oklch(0.96 0.02 80)",
+      primary: "oklch(0.68 0.17 38)",
+      primaryForeground: "oklch(0.16 0.02 40)",
+      secondary: "oklch(0.28 0.03 40)",
+      secondaryForeground: "oklch(0.96 0.02 80)",
+      muted: "oklch(0.28 0.025 40)",
+      mutedForeground: "oklch(0.74 0.03 60)",
+      accent: "oklch(0.32 0.05 35)",
+      accentForeground: "oklch(0.96 0.03 70)",
+      destructive: "oklch(0.65 0.2 25)",
+      border: "oklch(1 0 0 / 12%)",
+      input: "oklch(1 0 0 / 16%)",
+      ring: "oklch(0.62 0.14 38)",
     },
   },
 
