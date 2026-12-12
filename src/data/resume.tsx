@@ -1,15 +1,5 @@
 import { Icons } from "@/components/icons";
-import { FileText, House, Library } from "lucide-react";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
-import { Python } from "@/components/ui/svgs/python";
-import { Golang } from "@/components/ui/svgs/golang";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { Docker } from "@/components/ui/svgs/docker";
-import { Kubernetes } from "@/components/ui/svgs/kubernetes";
-import { Astro } from "@/components/ui/svgs/astro";
+import { House, Library } from "lucide-react";
 
 export const DATA = {
   name: "Dustin Gaspard",
@@ -20,10 +10,9 @@ export const DATA = {
   description:
     "Enterprise technology and transformation leader. I modernize mission-critical platforms, redesign operations, and build high-performing delivery teams.",
   summary:
-    "This site showcases my personal projects, conference talks, and personal views on leading tech during the wave of AI. [Download my resume](/assets/Dustin_Gaspard_Resume.docx).",
+    "This site showcases my personal projects, conference talks, and personal views on leading tech during the wave of AI.",
   avatarUrl: "/assets/CartoonDustin.png",
   ogImage: "/assets/CartoonDustin.png",
-  resumeUrl: "/assets/Dustin_Gaspard_Resume.docx",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
     work: { order: 2, enabled: true, heading: "Work Experience", presentLabel: "Present" },
@@ -64,16 +53,18 @@ export const DATA = {
     { src: "/photos/photo9.jpg", alt: "Photo 9" },
   ],
   skills: [
-    { name: "Astro", icon: Astro },
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Python", icon: Python },
-    { name: "Go", icon: Golang },
-    { name: "Postgres", icon: Postgresql },
-    { name: "Docker", icon: Docker },
-    { name: "Kubernetes", icon: Kubernetes },
+    { name: "Organizational Transformation" },
+    { name: "Change Management" },
+    { name: "Program Management" },
+    { name: "Engineering Leadership" },
+    { name: "Azure" },
+    { name: "Cucumber" },
+    { name: "Behavior Driven Development" },
+    { name: "Agile" },
+    { name: "CI/CD Platform Engineering" },
+    { name: "Java" },
+    { name: "Docker" },
+    { name: "React" },
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
@@ -93,12 +84,6 @@ export const DATA = {
         name: "LinkedIn",
         url: "https://linkedin.com/in/dustin-gaspard",
         icon: Icons.linkedin,
-        navbar: true,
-      },
-      Resume: {
-        name: "Resume",
-        url: "/assets/Dustin_Gaspard_Resume.docx",
-        icon: FileText,
         navbar: true,
       },
       email: {
@@ -193,13 +178,7 @@ export const DATA = {
         "Program Delivery",
         "Federal HR",
       ],
-      links: [
-        {
-          type: "Resume",
-          href: "/assets/Dustin_Gaspard_Resume.docx",
-          icon: <FileText className="size-3" />,
-        },
-      ],
+      links: [],
       image: "/assets/CartoonDustin.png",
       video: "",
     },
@@ -217,13 +196,7 @@ export const DATA = {
         "Product Delivery",
         "Governance",
       ],
-      links: [
-        {
-          type: "Resume",
-          href: "/assets/Dustin_Gaspard_Resume.docx",
-          icon: <FileText className="size-3" />,
-        },
-      ],
+      links: [],
       image: "",
       video: "",
     },
