@@ -1,5 +1,20 @@
 import { Icons } from "@/components/icons";
-import { House, Library } from "lucide-react";
+import {
+  FolderKanban,
+  GitBranch,
+  House,
+  Library,
+  ListChecks,
+  Network,
+  RefreshCw,
+  Repeat,
+  Users,
+} from "lucide-react";
+import { Azure } from "@/components/ui/svgs/azure";
+import { Cucumber } from "@/components/ui/svgs/cucumber";
+import { Docker } from "@/components/ui/svgs/docker";
+import { Java } from "@/components/ui/svgs/java";
+import { ReactLight } from "@/components/ui/svgs/reactLight";
 
 export const DATA = {
   name: "Dustin Gaspard",
@@ -53,18 +68,18 @@ export const DATA = {
     { src: "/photos/photo9.jpg", alt: "Photo 9" },
   ],
   skills: [
-    { name: "Organizational Transformation" },
-    { name: "Change Management" },
-    { name: "Program Management" },
-    { name: "Engineering Leadership" },
-    { name: "Azure" },
-    { name: "Cucumber" },
-    { name: "Behavior Driven Development" },
-    { name: "Agile" },
-    { name: "CI/CD Platform Engineering" },
-    { name: "Java" },
-    { name: "Docker" },
-    { name: "React" },
+    { name: "Organizational Transformation", icon: Network },
+    { name: "Change Management", icon: RefreshCw },
+    { name: "Program Management", icon: FolderKanban },
+    { name: "Engineering Leadership", icon: Users },
+    { name: "Azure", icon: Azure },
+    { name: "Cucumber", icon: Cucumber },
+    { name: "Behavior Driven Development", icon: ListChecks },
+    { name: "Agile", icon: Repeat },
+    { name: "CI/CD Platform Engineering", icon: GitBranch },
+    { name: "Java", icon: Java },
+    { name: "Docker", icon: Docker },
+    { name: "React", icon: ReactLight },
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
