@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Traditional team vs AI-era development team</title>
+  <desc id="desc">Comparison of a traditional role-based delivery team with an AI-era team focused on what to build and expanded review and platform skills.</desc>
+  <rect width="1200" height="720" fill="#FFFBF7"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" fill="#2A1F1A" font-weight="700">How the team focus shifts</text>
+  <text x="600" y="78" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#6B574C">Traditional roles vs AI-era emphasis on product decisions and system ownership</text>
+
+  <!-- Left panel -->
+  <rect x="40" y="110" width="540" height="560" rx="18" fill="#FFFFFF" stroke="#E6D5C8" stroke-width="2"/>
+  <rect x="40" y="110" width="540" height="56" rx="18" fill="#F3E7DE"/>
+  <rect x="40" y="148" width="540" height="18" fill="#F3E7DE"/>
+  <text x="310" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#2A1F1A">Traditional development team</text>
+
+  <!-- Traditional roles -->
+  <g font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2A1F1A">
+    <rect x="80" y="200" width="150" height="44" rx="10" fill="#EDE4FB" stroke="#C4B5E8"/>
+    <text x="155" y="227" text-anchor="middle">Scrum Master</text>
+    <rect x="250" y="200" width="150" height="44" rx="10" fill="#E4F3E8" stroke="#A9D4B5"/>
+    <text x="325" y="227" text-anchor="middle">Product Manager</text>
+    <rect x="420" y="200" width="120" height="44" rx="10" fill="#FCE8D5" stroke="#E8B98A"/>
+    <text x="480" y="227" text-anchor="middle">BA</text>
+
+    <rect x="90" y="280" width="440" height="150" rx="12" fill="#EEF4FB" stroke="#AFC4DE" stroke-dasharray="6 4"/>
+    <text x="310" y="308" text-anchor="middle" font-size="13" fill="#4A5B70" font-weight="700">Developers</text>
+    <rect x="120" y="330" width="90" height="60" rx="10" fill="#D7E6F7" stroke="#8FB0D4"/>
+    <text x="165" y="365" text-anchor="middle" font-size="13">Dev</text>
+    <rect x="225" y="330" width="90" height="60" rx="10" fill="#D7E6F7" stroke="#8FB0D4"/>
+    <text x="270" y="365" text-anchor="middle" font-size="13">Dev</text>
+    <rect x="330" y="330" width="90" height="60" rx="10" fill="#D7E6F7" stroke="#8FB0D4"/>
+    <text x="375" y="365" text-anchor="middle" font-size="13">Dev</text>
+    <rect x="435" y="330" width="70" height="60" rx="10" fill="#D7E6F7" stroke="#8FB0D4"/>
+    <text x="470" y="365" text-anchor="middle" font-size="13">Dev</text>
+
+    <rect x="100" y="470" width="110" height="44" rx="10" fill="#FBE3D8" stroke="#E5A88E"/>
+    <text x="155" y="497" text-anchor="middle">Testers</text>
+    <rect x="230" y="470" width="120" height="44" rx="10" fill="#DDF3F1" stroke="#8FCFC8"/>
+    <text x="290" y="497" text-anchor="middle">DevOps</text>
+    <rect x="370" y="470" width="130" height="44" rx="10" fill="#E8EAF0" stroke="#B0B6C4"/>
+    <text x="435" y="497" text-anchor="middle">Operations</text>
+  </g>
+  <text x="310" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#6B574C">Organized by role handoffs</text>
+  <text x="310" y="582" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#6B574C">Code creation is the scarce resource</text>
+
+  <!-- Right panel -->
+  <rect x="620" y="110" width="540" height="560" rx="18" fill="#FFFFFF" stroke="#E6D5C8" stroke-width="2"/>
+  <rect x="620" y="110" width="540" height="56" rx="18" fill="#F4E1D6"/>
+  <rect x="620" y="148" width="540" height="18" fill="#F4E1D6"/>
+  <text x="890" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#2A1F1A">AI-era development team</text>
+
+  <!-- Focus 1 -->
+  <rect x="650" y="195" width="480" height="185" rx="14" fill="#FFF7F0" stroke="#D9A687" stroke-width="2"/>
+  <text x="890" y="228" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#8B3A1F">1. What to build</text>
+  <rect x="675" y="250" width="200" height="100" rx="12" fill="#FFFFFF" stroke="#E0B89A"/>
+  <text x="775" y="285" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2A1F1A">Domain / product</text>
+  <text x="775" y="308" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5C463C">empowerment with AI</text>
+  <text x="775" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5C463C">closer to the problem</text>
+  <text x="890" y="300" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#8B3A1F" font-weight="700">or</text>
+  <rect x="905" y="250" width="200" height="100" rx="12" fill="#FFFFFF" stroke="#E0B89A"/>
+  <text x="1005" y="285" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2A1F1A">BA / PM prototyping</text>
+  <text x="1005" y="308" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5C463C">with AI to clarify</text>
+  <text x="1005" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5C463C">intent before build</text>
+
+  <!-- Focus 2 -->
+  <rect x="650" y="405" width="480" height="230" rx="14" fill="#F4F8FC" stroke="#8FA8C4" stroke-width="2"/>
+  <text x="890" y="438" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#2F4F6F">2. Code review expands into system ownership</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2A1F1A">
+    <rect x="675" y="460" width="130" height="36" rx="8" fill="#FFFFFF" stroke="#B7C9DB"/>
+    <text x="740" y="483" text-anchor="middle">Architecture</text>
+    <rect x="820" y="460" width="130" height="36" rx="8" fill="#FFFFFF" stroke="#B7C9DB"/>
+    <text x="885" y="483" text-anchor="middle">Logging</text>
+    <rect x="965" y="460" width="140" height="36" rx="8" fill="#FFFFFF" stroke="#B7C9DB"/>
+    <text x="1035" y="483" text-anchor="middle">Debugging</text>
+
+    <rect x="675" y="512" width="130" height="36" rx="8" fill="#FFFFFF" stroke="#B7C9DB"/>
+    <text x="740" y="535" text-anchor="middle">Security</text>
+    <rect x="820" y="512" width="130" height="36" rx="8" fill="#FFFFFF" stroke="#B7C9DB"/>
+    <text x="885" y="535" text-anchor="middle">Governance</text>
+    <rect x="965" y="512" width="140" height="36" rx="8" fill="#FFFFFF" stroke="#B7C9DB"/>
+    <text x="1035" y="535" text-anchor="middle">Integration</text>
+
+    <rect x="720" y="564" width="340" height="40" rx="8" fill="#2F4F6F"/>
+    <text x="890" y="589" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Deployments · Platform · CI/CD knowledge</text>
+  </g>
+</svg>
