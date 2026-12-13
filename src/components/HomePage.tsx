@@ -11,6 +11,7 @@ import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
+import TalksSection from "@/components/section/talks-section";
 import WorkSection from "@/components/section/work-section";
 import { ArrowUpRight } from "lucide-react";
 
@@ -63,6 +64,11 @@ export default function HomePage({ blogPosts = [] }: HomePageProps) {
     projects: (
       <BlurFade delay={BLUR_FADE_DELAY * 10}>
         <ProjectsSection />
+      </BlurFade>
+    ),
+    talks: (
+      <BlurFade delay={BLUR_FADE_DELAY * 11}>
+        <TalksSection />
       </BlurFade>
     ),
     education: (
