@@ -43,8 +43,8 @@ export const DATA = {
       order: 3,
       enabled: true,
       label: "Highlights",
-      heading: "Things I've been shipping",
-      text: "A few signature efforts from federal modernization, university delivery, and community building — cartoon energy optional, outcomes required.",
+      heading: "",
+      text: "",
     },
     talks: {
       order: 4,

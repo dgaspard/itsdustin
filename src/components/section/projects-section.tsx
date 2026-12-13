@@ -22,12 +22,20 @@ export default function ProjectsSection() {
 
                         />
                     </div>
-                    <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">{DATA.sections.projects.heading}</h2>
-                        <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            {DATA.sections.projects.text}
-                        </p>
-                    </div>
+                    {(DATA.sections.projects.heading || DATA.sections.projects.text) && (
+                        <div className="flex flex-col gap-y-3 items-center justify-center">
+                            {DATA.sections.projects.heading ? (
+                                <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
+                                    {DATA.sections.projects.heading}
+                                </h2>
+                            ) : null}
+                            {DATA.sections.projects.text ? (
+                                <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
+                                    {DATA.sections.projects.text}
+                                </p>
+                            ) : null}
+                        </div>
+                    )}
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
                     {DATA.projects.map((project, id) => (
