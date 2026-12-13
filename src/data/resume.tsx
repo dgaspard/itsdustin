@@ -25,7 +25,7 @@ export const DATA = {
   description:
     "Enterprise technology and transformation leader. I modernize mission-critical platforms, redesign operations, and build high-performing delivery teams.",
   summary:
-    "This site showcases my personal projects, conference talks, and personal views on leading tech during the wave of AI.\n\n[How AI changes a development team.](/blog/how-ai-changes-a-development-team)",
+    "This site showcases my personal projects, conference talks, and personal views on leading tech during the wave of AI.\n\n[AI as automation: square peg, round workflow](/blog/ai-as-automation-square-peg-workflow) · [How AI changes a development team](/blog/how-ai-changes-a-development-team)",
   avatarUrl: "/assets/CartoonDustin.png",
   ogImage: "/assets/CartoonDustin.png",
   sections: {
