@@ -47,7 +47,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                 href={`/blog/${post.id}`}
               >
                 <span className="text-xs font-mono tabular-nums font-medium mt-[5px] text-muted-foreground">
-                  {String(id + 1).padStart(2, "0")}.
+                  {String(posts.length - id).padStart(2, "0")}.
                 </span>
                 <div className="flex flex-col gap-y-1.5 flex-1 min-w-0">
                   <p className="tracking-tight text-lg font-medium">

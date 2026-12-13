@@ -43,7 +43,9 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
             <div className="flex flex-col gap-5">
               {posts.map((post, id) => {
-                const indexNumber = (pagination.page - 1) * pageSize + id + 1;
+                // Newest-first list: top post gets N, then N-1, …
+                const indexNumber =
+                  allPostsCount - ((pagination.page - 1) * pageSize + id);
                 return (
                   <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={post.id}>
                     <a
