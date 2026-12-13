@@ -1,0 +1,67 @@
+---
+title: "How product owners can start using AI"
+publishedAt: "2026-12-14"
+updatedAt: "2026-12-14"
+author: "Dustin Gaspard"
+summary: "Start with behavior-driven feature and step files as deterministic context — then generate code against tests you can version, review, and guard in CI."
+image: "/assets/requirements-to-feature-to-steps.png"
+---
+
+Product owners do not need to become full-time engineers to use AI well. They need a way to turn intent into something machines can execute — and humans can still argue about in plain language.
+
+Behavior-driven development (BDD) is that bridge. Product engineers and product owners write scenarios as executable checks. Those checks become deterministic context for AI: not a vague ticket, not a chat transcript that evaporates, but a versioned description of what “done” means.
+
+## From sticky notes to executable intent
+
+The loop is simple enough to start this week:
+
+1. Capture user requirements in the language of outcomes.
+2. Create a **feature file** — Gherkin scenarios that name the behavior.
+3. Create a **step file** — bindings that make those scenarios run.
+
+![REQUIREMENTS → FEATURE FILE → STEP FILE. tech-kawaii comic of cute robots turning sticky-note requirements into a Gherkin feature file, then into step definitions AI can implement against](/assets/requirements-to-feature-to-steps.png)
+
+That order matters. AI is good at filling in implementation once the behavior is pinned down. It is bad at inventing your product rules for you — and worse when those rules live only in someone’s head.
+
+I use this pattern in workshops and learning factories. In [Black Tech NOLA: Vibecoding + Test-Driven Development](https://github.com/dgaspard/Black-Tech-NOLA-Vibecoding-Test-Driven-Development), the class agrees on reservation examples first, expands Cucumber scenarios, then asks AI to implement against failing checks. In [AI-SDLC ATDD Software Factory](https://github.com/dgaspard/AI-SDLC-ATDD-SoftwareFactory), BDD, interfaces, and an AI harness sit behind a reusable verification path so generated code is judged by tests — not vibes.
+
+## Why feature files help product owners
+
+Feature files earn their keep beyond “tests”:
+
+- **Maintainability.** Scenarios stay readable when the code churns. The product conversation has a home in the repo.
+- **Surface requirement conflicts.** Contradictory examples fail in the open. Partial fulfillment vs all-or-nothing reservations stops being a hallway debate.
+- **Clarify workflows.** Journey scenarios force the path: last seat taken, invalid input rejected, confirmation returned.
+- **Versioned in GitHub.** Intent is reviewable in pull requests, diffable over time, and recoverable when memory fails.
+
+The scarce skill, as I argued in [How AI changes a development team](/blog/how-ai-changes-a-development-team), is deciding what matters. Feature files are one way product people own that decision without waiting for a perfect ticket.
+
+## Build the tests, then generate the code
+
+A practical PO workflow:
+
+1. Write or refine the feature file with the team.
+2. Add or adjust step definitions so every scenario binds — even if the app still says “not implemented.”
+3. Run the suite red on purpose.
+4. Use AI to generate application code against those failing scenarios.
+5. Re-run until green. Try the workflow yourself.
+
+That is Path B from the team post — BA/PM (or PO) clarifying intent *before* engineering scales implementation — with executable teeth. It also fights the [square peg](/blog/ai-as-automation-square-peg-workflow) problem: you are not dumping AI speed into an unchanged handoff; you are changing what the handoff *is*.
+
+## Guard the behavior in CI/CD
+
+Once feature and step files are the contract, treat them like production policy.
+
+CI/CD can lock who may change them — specific people, specific agents, specific commands. CODEOWNERS, protected paths, required checks, and agent allowlists are not bureaucracy for their own sake. They keep the deterministic context from drifting under a flood of AI diffs. The pack still moves at the pace of its shared rules; as [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) puts it, individual speed without system redesign just makes the rope more obvious.
+
+## What platform engineering still owns
+
+Product-owned behavior does not replace platform craft. Platform engineers still own the hard edges of running software at scale: logging, audit trails, telemetry, disaster recovery, concurrency, rollback, and deploys. Feature files say *what* should happen for a user. Platform ownership says *whether the system can survive* that happening in production — the same expansion of review into system responsibility the team post describes.
+
+Automate the boring generation. Keep humans on the interesting judgment: the scenarios, the conflicts, and the operational envelope.
+
+## Start here
+
+Pick one workflow. Write three scenarios. Bind the steps. Make the suite fail for the right reason. Then let AI implement against that context — and keep the feature files in GitHub where the team can see them change.
+
+That is how product owners start using AI without surrendering the product.
