@@ -51,7 +51,7 @@ export const DATA = {
       enabled: true,
       label: "Talks",
       heading: "Presentations and workshops",
-      text: "Decks from the speaking circuit — each title opens the shared Google Drive file.",
+      text: "Decks from the speaking circuit",
     },
     hackathons: {
       order: 5,
