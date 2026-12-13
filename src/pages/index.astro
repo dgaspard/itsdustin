@@ -2,8 +2,23 @@
 export const prerender = true;
 import Layout from "../layouts/Layout.astro";
 import HomePage from "@/components/HomePage";
+import { getCollection } from "astro:content";
+
+const allPosts = await getCollection("blog");
+const blogPosts = [...allPosts]
+  .sort((a, b) => {
+    if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
+    return 1;
+  })
+  .slice(0, 5)
+  .map((post) => ({
+    id: post.id,
+    title: post.data.title,
+    publishedAt: post.data.publishedAt,
+    summary: post.data.summary,
+  }));
 ---
 
 <Layout>
-  <HomePage client:only="react" />
+  <HomePage client:only="react" blogPosts={blogPosts} />
 </Layout>
