@@ -1,7 +1,9 @@
 import { Icons } from "@/components/icons";
 import {
+  ClipboardList,
   FolderKanban,
   GitBranch,
+  HeartHandshake,
   House,
   Library,
   ListChecks,
@@ -71,6 +73,8 @@ export const DATA = {
     { name: "Organizational Transformation", icon: Network },
     { name: "Change Management", icon: RefreshCw },
     { name: "Program Management", icon: FolderKanban },
+    { name: "Project Management", icon: ClipboardList },
+    { name: "Customer Experience", icon: HeartHandshake },
     { name: "Engineering Leadership", icon: Users },
     { name: "Azure", icon: Azure },
     { name: "Cucumber", icon: Cucumber },
