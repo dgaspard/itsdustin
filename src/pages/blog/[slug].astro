@@ -3,16 +3,14 @@ export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { DATA } from "@/data/resume";
+import { sortPostsNewestFirst } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
-  const sortedPosts = [...posts].sort((a, b) => {
-    if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
-    return 1;
-  });
+  const sortedPosts = sortPostsNewestFirst(posts);
   return sortedPosts.map((post, index) => ({
     params: { slug: post.id },
     props: {
