@@ -73,7 +73,7 @@ export const DATA = {
       enabled: true,
       label: "Contact",
       heading: "Get in Touch",
-      text: "Want to chat about modernization, AI delivery, or New Orleans tech? Reach out on LinkedIn or email — soliciting gets the cartoon stare.",
+      text: "Want to chat about modernization, AI delivery, or New Orleans tech? Reach out on LinkedIn, X, or email.",
     },
   },
   talks: [
@@ -147,6 +147,12 @@ export const DATA = {
         name: "LinkedIn",
         url: "https://linkedin.com/in/dustin-gaspard",
         icon: Icons.linkedin,
+        navbar: true,
+      },
+      X: {
+        name: "X",
+        url: "https://x.com/dustingaspard",
+        icon: Icons.x,
         navbar: true,
       },
       email: {

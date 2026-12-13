@@ -1,5 +1,39 @@
+import type { ReactNode } from "react";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
+
+const contactLinks = [
+  { label: "LinkedIn", href: DATA.contact.social.LinkedIn.url },
+  { label: "X", href: DATA.contact.social.X.url },
+  { label: "email", href: DATA.contact.social.email.url },
+] as const;
+
+function ContactBlurb() {
+  const text = DATA.sections.contact.text;
+  const parts: ReactNode[] = [];
+  let remaining = text;
+
+  contactLinks.forEach((link, index) => {
+    const at = remaining.indexOf(link.label);
+    if (at === -1) return;
+    if (at > 0) parts.push(remaining.slice(0, at));
+    parts.push(
+      <a
+        key={`${link.label}-${index}`}
+        href={link.href}
+        target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+        rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+        className="underline underline-offset-4 hover:text-foreground transition-colors"
+      >
+        {link.label}
+      </a>,
+    );
+    remaining = remaining.slice(at + link.label.length);
+  });
+
+  if (remaining) parts.push(remaining);
+  return <>{parts.length > 0 ? parts : text}</>;
+}
 
 export default function ContactSection() {
   return (
@@ -23,10 +57,9 @@ export default function ContactSection() {
           {DATA.sections.contact.heading}
         </h2>
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          {DATA.sections.contact.text}
+          <ContactBlurb />
         </p>
       </div>
     </div>
   );
 }
-
