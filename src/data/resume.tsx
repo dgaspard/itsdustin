@@ -200,7 +200,7 @@ export const DATA = {
       href: "https://github.com/dgaspard",
       badges: ["Software Engineer"],
       location: "Louisiana",
-      title: "Lead Developer / Engineering Manager",
+      title: "Developer / Lead Developer / Engineering Manager",
       logoUrl: "https://avatar.vercel.sh/early-career?size=40",
       start: "January 2005",
       end: "September 2016",
