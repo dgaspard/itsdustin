@@ -95,11 +95,11 @@ export const DATA = {
     },
     {
       title: "Confidence-Driven Delivery — NOAI / Excella",
-      href: "https://drive.google.com/file/d/1GJmXFuhZYHWDHqZV2Ezkqo3XxVhfro4o/view?usp=sharing",
+      href: "https://github.com/dgaspard/AI-SDLC-ATDD-SoftwareFactory",
     },
     {
       title: "Black Tech NOLA Workshop",
-      href: "https://drive.google.com/file/d/1CNKHgOq5zx_aSTbNbDPtPG6SBwD8U4fB/view?usp=sharing",
+      href: "https://github.com/dgaspard/Black-Tech-NOLA-Vibecoding-Test-Driven-Development",
     },
   ],
   photos: [
