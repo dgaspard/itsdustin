@@ -41,7 +41,7 @@ export const DATA = {
     },
     projects: {
       order: 3,
-      enabled: true,
+      enabled: false,
       label: "Highlights",
       heading: "",
       text: "",
