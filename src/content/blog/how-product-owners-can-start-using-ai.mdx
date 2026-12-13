@@ -36,6 +36,14 @@ Feature files earn their keep beyond “tests”:
 
 The scarce skill, as I argued in [How AI changes a development team](/blog/how-ai-changes-a-development-team), is deciding what matters. Feature files are one way product people own that decision without waiting for a perfect ticket.
 
+## Skip the JIRA story hop
+
+The usual path is painful: product writes a user story in JIRA, developers translate that story into context for the codebase (and now for the AI), and something always gets lost in the hop. Acceptance criteria become footnotes. Edge cases live in comments. The AI then invents the missing rules with confidence.
+
+Working with AI *into Git* shortens that chain. Product owners write behavior into versioned feature files instead of asking engineers to reverse-engineer intent from awkward story text. The PR is the conversation. The scenario is the context. There is less “what did they mean?” and more “does this example pass?”
+
+JIRA can still track work. It should not be the only place the product truth lives when an agent is about to generate code.
+
 ## Build the tests, then generate the code
 
 A practical PO workflow:
