@@ -169,7 +169,7 @@ export const DATA = {
       start: "September 2022",
       end: undefined,
       description:
-        "Lead an enterprise HR data migration consolidating 119 federal agencies, shared-service providers, payroll providers, and legacy platforms into Oracle Cloud HCM for 2.3M employees. Serve as Excella's technical leader for a $10M+ OPM portfolio. Directed eOPF cloud modernization for 5.3M+ users and migration of 453M+ documents to Azure three months ahead of schedule.",
+        "Lead an enterprise HR data migration that consolidates 119 federal agencies, shared-service providers, payroll providers, and legacy platforms into Oracle Cloud HCM for 2.3M employees. Serve as Excella's technical leader for a $10M+ OPM portfolio. Directed the eOPF cloud modernization for 5.3M+ users and migrated 453M+ documents to Azure — three months ahead of schedule.",
     },
     {
       company: "Tulane University",
