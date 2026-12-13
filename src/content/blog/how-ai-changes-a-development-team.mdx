@@ -46,14 +46,13 @@ I see two healthy paths. They are easy to blur — and they are not the same. Te
 
 Either path changes the team. The scarce skill is no longer typing the first draft. It is deciding what matters — whether that judgment sits deeper with engineers, or arrives clearer from BA/PM prototypes — then hardening what should survive contact with production.
 
-## Code review expands into platform responsibility (two possibilities)
+## Code review expands into platform responsibility
 
 [Code review](https://google.github.io/eng-practices/review/) was never only about style. With AI-assisted PRs getting larger and more frequent, review has to widen or it becomes the new bottleneck — the same pattern DORA research keeps pointing at when delivery performance stalls behind process and system constraints ([DORA](https://dora.dev/research/2024/dora-report/)).
 
-Again, two possibilities that reinforce each other:
+That widening is system judgment. Architecture fit. Logging and observability. Debugging paths. Security and threat boundaries. Governance and policy. Integration contracts. Deployment readiness. Review stops being “does this look right?” and becomes “does this belong in the system?”
 
-1. **Review grows into system judgment.** Architecture fit. Logging and observability. Debugging paths. Security and threat boundaries. Governance and policy. Integration contracts. Deployment readiness. Review stops being “does this look right?” and becomes “does this belong in the system?”
-2. **Platform and CI/CD knowledge becomes core craft.** When generation accelerates, [platform engineering](https://platformengineering.org/blog/what-is-platform-engineering) — paved roads, CI/CD, environments, guardrails — decides whether that speed turns into outcomes or inventory. Security and AI risk guidance from places like [NIST’s AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) and the [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) only help if the team can encode them into the delivery path.
+And that judgment only holds if platform and CI/CD knowledge are core craft. When generation accelerates, [platform engineering](https://platformengineering.org/blog/what-is-platform-engineering) — paved roads, CI/CD, environments, guardrails — decides whether that speed turns into outcomes or inventory. Security and AI risk guidance from places like [NIST’s AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) and the [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) only help if the team can encode them into the delivery path.
 
 In short: writing code gets easier. Owning the system gets harder — and more valuable.
 
