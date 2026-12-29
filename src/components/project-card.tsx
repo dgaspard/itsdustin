@@ -75,9 +75,7 @@ export function ProjectCard({
             />
           ) : image ? (
             <ProjectImage src={image} alt={title} />
-          ) : (
-            <div className="w-full h-48 bg-muted" />
-          )}
+          ) : null}
         </a>
         {links && links.length > 0 && (
           <div className="absolute top-2 right-2 flex flex-wrap gap-2">

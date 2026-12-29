@@ -2,16 +2,15 @@ import type { ReactNode } from "react";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
 
-const contactLinks = [
-  { label: "LinkedIn", href: DATA.contact.social.LinkedIn.url },
-  { label: "X", href: DATA.contact.social.X.url },
-  { label: "email", href: DATA.contact.social.email.url },
-] as const;
-
 function ContactBlurb() {
+  const contactLinks = [
+    { label: DATA.contact.email, href: DATA.contact.social.email.url },
+    { label: "LinkedIn", href: DATA.contact.social.LinkedIn.url },
+    { label: "X", href: DATA.contact.social.X.url },
+  ];
   const text = DATA.sections.contact.text;
   const parts: ReactNode[] = [];
-  let remaining = text;
+  let remaining: string = text;
 
   contactLinks.forEach((link, index) => {
     const at = remaining.indexOf(link.label);

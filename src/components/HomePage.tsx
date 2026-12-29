@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -13,6 +13,11 @@ import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import TalksSection from "@/components/section/talks-section";
 import WorkSection from "@/components/section/work-section";
+import {
+  applyLiveCopy,
+  isLivePreviewFrame,
+  type LivePreviewPayload,
+} from "@/lib/live-copy";
 import { ArrowUpRight } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -22,6 +27,30 @@ interface HomePageProps {
 }
 
 export default function HomePage({ blogPosts = [] }: HomePageProps) {
+  const [posts, setPosts] = useState(blogPosts);
+  const [, setRevision] = useState(0);
+
+  useEffect(() => {
+    setPosts(blogPosts);
+  }, [blogPosts]);
+
+  useEffect(() => {
+    if (!isLivePreviewFrame()) return;
+
+    const onMessage = (
+      event: MessageEvent<LivePreviewPayload & { type?: string }>,
+    ) => {
+      if (event.data?.type !== "starfolio-live-copy" || !event.data.copy) return;
+      applyLiveCopy(event.data.copy);
+      if (event.data.blogPosts) setPosts(event.data.blogPosts);
+      setRevision((value) => value + 1);
+    };
+
+    window.addEventListener("message", onMessage);
+    window.parent.postMessage({ type: "starfolio-preview-ready" }, "*");
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
   const sectionComponents: Record<string, React.ReactNode> = {
     about: (
       <section id="about">
@@ -58,7 +87,7 @@ export default function HomePage({ blogPosts = [] }: HomePageProps) {
     ),
     blog: (
       <BlurFade delay={BLUR_FADE_DELAY * 8}>
-        <BlogSection posts={blogPosts} />
+        <BlogSection posts={posts} />
       </BlurFade>
     ),
     projects: (

@@ -1,0 +1,50 @@
+---
+title: "What you're getting right and wrong about software factories."
+publishedAt: "2026-12-24"
+updatedAt: "2026-12-24"
+author: "Dustin Gaspard"
+summary: "Automate the boring parts — but aim the factory at platform and non-functional requirements, not the JIRA ticket or the pull request."
+image: "/assets/software-factory-platform-not-pr.png"
+---
+
+Let's automate the boring parts. It's an old saying. It's the core of software factories.
+
+So much of what developers do is repetitive and deterministic. When a developer first starts working with AI, it's natural to think: why can't I turn code into a factory that creates reliable, repetitive code, so I can concentrate on the business value?
+
+That instinct is the part people get right. The factory idea is not the mistake. The mistake is what most teams point the factory at.
+
+## The factory starts in the wrong place
+
+The problem is that most software factories start from a developer's point of view. They begin with product and an Agile board, and end with the PR. That's not the part you want the factory to create.
+
+The factory should automate the platform engineer, not the product owner.
+
+![SOFTWARE FACTORY. tech-kawaii comic of a wrong factory turning a JIRA ticket into a pull request, versus a right factory that takes input through DR, data, logging, uptime, security, cost, and contract gates to produce a compliant system](/assets/software-factory-platform-not-pr.png)
+
+It's a scary truth that most developers don't know what operations, database administrators, cloud engineers, security, and compliance want. You can't automate what you don't know.
+
+Software factories should automate the non-functional requirements, not the JIRA ticket or the PR.
+
+## Code review proves the point
+
+The PR process proves my point: developers don't know what operations are looking for.
+
+In 20 years of work, every place I've worked has said that code review is important. At no point has anyone ever pointed back to a code review saving us from an issue.
+
+Code reviews are very subjective, based on who's reviewing. Their biases come from the problems they've seen in the past. It's been my experience that they're never applied evenly. The senior person on the team, the one with the most trust, never gets scrutinized, while the person people trust the least can get personally attacked during a code review.
+
+It's time to make the code review more deterministic.
+
+## Make review about the system, not the reviewer
+
+How do you do that? You understand your non-functional requirements: DR, data integrity, traceability and lineage, logging, uptime, telemetry, performance, cost, security, API and domain contracts, and so on.
+
+If you automate these parts, then your software factory makes a lot more sense. A JIRA ticket, or feature context, is an input for a factory that ensures a compliant system.
+
+That lines up with what I argued in [How AI changes a development team](/blog/how-ai-changes-a-development-team): writing code gets easier, and owning the system gets harder. It also lines up with [Using Behavior Driven Development to maintain your AI code over time.](/blog/how-product-owners-can-start-using-ai) — feature context is how product intent enters the factory. The factory's job is to make sure what comes out can survive production.
+
+Automate the boring, deterministic platform work. Keep humans on the interesting judgment: what to build, and whether the system is actually ready to run.
+
+---
+
+Related: [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow) — principles scale; practices and processes often do not. · [How AI changes a development team](/blog/how-ai-changes-a-development-team) — product judgment and platform ownership. · [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) — team pace equals the slowest runner. · [Using Behavior Driven Development to maintain your AI code over time.](/blog/how-product-owners-can-start-using-ai) — BDD feature and step files as lasting AI context.

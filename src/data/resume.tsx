@@ -1,22 +1,21 @@
 import { Icons } from "@/components/icons";
 import {
   ClipboardList,
+  Cog,
   FolderKanban,
   GitBranch,
-  HeartHandshake,
   House,
+  Landmark,
   Library,
   ListChecks,
   Network,
+  Palette,
   RefreshCw,
   Repeat,
+  Target,
   Users,
 } from "lucide-react";
-import { Azure } from "@/components/ui/svgs/azure";
 import { Cucumber } from "@/components/ui/svgs/cucumber";
-import { Docker } from "@/components/ui/svgs/docker";
-import { Java } from "@/components/ui/svgs/java";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
 
 export const DATA = {
   name: "Dustin Gaspard",
@@ -25,55 +24,55 @@ export const DATA = {
   location: "New Orleans, LA",
   locationLink: "https://www.google.com/maps/place/new+orleans+la",
   description:
-    "Enterprise technology and transformation leader. I modernize mission-critical platforms, redesign operations, and build high-performing delivery teams.\n\nI also speak at and sponsor events, and recruit and mentor AI engineers across Louisiana.",
+    "I'm a hands-on technical program leader. I lead major enterprise AI transformations and adoptions.\n\nFor the past 20+ years I've either executed or led Design, Product, Engineering, Operations, Project Management, and Change Management.\n\nIf you're struggling with your AI adoption or transformation please reach out to me at dustin.gaspard@excella.com",
   summary:
-    "This site showcases my personal projects, conference talks, and personal views on leading tech during the wave of AI.",
+    "This site is mainly for me to blog about what's on my mind, share my presentations, or my latest project on Github. ",
   avatarUrl: "/assets/CartoonDustin.png",
   ogImage: "/assets/CartoonDustin.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
-    blog: {
+    projects: {
       order: 2,
       enabled: true,
-      label: "Blog",
-      heading: "Writing on AI, delivery, and teams",
-      text: "Recent notes on automation, workflow redesign, and how engineering teams change when coding gets cheap.",
+      label: "Selected programs",
+      heading: "Delivery at national scale",
+      text: "Recent Work",
     },
-    projects: {
-      order: 3,
-      enabled: false,
-      label: "Highlights",
-      heading: "",
-      text: "",
+    work: { order: 3, enabled: true, heading: "Experience", presentLabel: "Present" },
+    skills: { order: 4, enabled: true, heading: "Leadership focus" },
+    blog: {
+      order: 5,
+      enabled: true,
+      label: "Writing",
+      heading: "AI, delivery, and the SDLC",
+      text: "Notes on deploying software at scale, changing how teams work, and getting an organization to adopt AI.",
     },
     talks: {
-      order: 4,
+      order: 6,
       enabled: true,
       label: "Talks",
       heading: "Presentations and workshops",
-      text: "Decks from the speaking circuit",
+      text: "How I talk with leaders and teams about AI delivery, bottlenecks, and operating models.",
     },
     hackathons: {
-      order: 5,
+      order: 7,
       enabled: true,
       label: "Community",
-      heading: "Meetups and civic tech",
-      text: "Outside delivery work I organize local tech community and advise on AI in education. Here are {count} recent threads.",
+      heading: "Mentoring and civic tech",
+      text: "I build local technical community and advise on AI in education. Here are {count} recent threads.",
     },
     photos: {
-      order: 6,
+      order: 8,
       enabled: false,
       heading: "Photos",
     },
-    work: { order: 7, enabled: true, heading: "Work Experience", presentLabel: "Present" },
-    education: { order: 8, enabled: true, heading: "Education" },
-    skills: { order: 9, enabled: true, heading: "Skills" },
+    education: { order: 9, enabled: true, heading: "Education" },
     contact: {
       order: 10,
       enabled: true,
       label: "Contact",
       heading: "Get in Touch",
-      text: "Want to chat about modernization, AI delivery, or New Orleans tech? Reach out on LinkedIn, X, or email.",
+      text: "If you're struggling to deploy software at scale, or to get your entire organization to adopt AI, please reach out at dustin.gaspard@excella.com. You can also find me on LinkedIn or X.",
     },
   },
   talks: [
@@ -114,27 +113,26 @@ export const DATA = {
     { src: "/photos/photo9.jpg", alt: "Photo 9" },
   ],
   skills: [
-    { name: "Organizational Transformation", icon: Network },
-    { name: "Change Management", icon: RefreshCw },
-    { name: "Program Management", icon: FolderKanban },
+    { name: "Technical Program Management", icon: FolderKanban },
+    { name: "AI Transformation", icon: ListChecks },
+    { name: "Design", icon: Palette },
+    { name: "Product", icon: Target },
+    { name: "Engineering", icon: Landmark },
+    { name: "Operations", icon: Cog },
     { name: "Project Management", icon: ClipboardList },
-    { name: "Customer Experience", icon: HeartHandshake },
-    { name: "Engineering Leadership", icon: Users },
-    { name: "Azure", icon: Azure },
-    { name: "Cucumber", icon: Cucumber },
-    { name: "Behavior Driven Development", icon: ListChecks },
-    { name: "Agile", icon: Repeat },
-    { name: "CI/CD Platform Engineering", icon: GitBranch },
-    { name: "Java", icon: Java },
-    { name: "Docker", icon: Docker },
-    { name: "React", icon: ReactLight },
+    { name: "Change Management", icon: RefreshCw },
+    { name: "Organizational Transformation", icon: Network },
+    { name: "Stakeholder Leadership", icon: Users },
+    { name: "Behavior Driven Development", icon: Cucumber },
+    { name: "CI/CD and Platform Engineering", icon: GitBranch },
+    { name: "Agile Delivery", icon: Repeat },
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
     { href: "/blog", icon: Library, label: "Blog" },
   ],
   contact: {
-    email: "dgaspard@gmail.com",
+    email: "dustin.gaspard@excella.com",
     tel: "+1 985 217 5664",
     social: {
       GitHub: {
@@ -157,7 +155,7 @@ export const DATA = {
       },
       email: {
         name: "Send Email",
-        url: "mailto:dgaspard@gmail.com",
+        url: "mailto:dustin.gaspard@excella.com",
         icon: Icons.email,
         navbar: false,
       },
@@ -168,14 +166,14 @@ export const DATA = {
     {
       company: "Excella",
       href: "https://excella.com",
-      badges: ["Managing Consultant"],
+      badges: ["Technical Leader"],
       location: "New Orleans, LA / Federal",
       title: "Transformation & Engineering Leader",
       logoUrl: "https://www.google.com/s2/favicons?domain=excella.com&sz=128",
       start: "September 2022",
       end: undefined,
       description:
-        "Lead an enterprise HR data migration consolidating 119 federal agencies, shared-service providers, payroll providers, and legacy platforms into Oracle Cloud HCM for 2.3M employees. Serve as Excella's technical leader for a $10M+ OPM portfolio. Directed the eOPF cloud modernization for 5.3M+ users and the migration of 453M+ documents to Azure, three months ahead of schedule.\n\nLead all Excella engagements across Louisiana, resulting in 20+ Louisiana hires and $1.4 million in awards from the state of Louisiana.",
+        "Own product and program delivery for a government-wide HR data migration consolidating 119 federal agencies, shared-service providers, payroll providers, and legacy platforms into Oracle Cloud HCM for 2.3 million employees. Lead a multidisciplinary team of data engineers, analysts, and developers, and coordinate agencies, vendors, testing, integration, and the PMO. Own standards, mapping, validation, readiness, issue resolution, and operational reporting.\n\nPreviously led eOPF modernization for 5.3M+ users and 100+ agencies, including migration of 453M+ documents to Azure three months ahead of schedule, with releases moving from monthly to multiple times daily and zero material audit findings. Redesigned operating roles to sustain delivery through a DOGE staffing reduction.",
     },
     {
       company: "Tulane University",
@@ -187,7 +185,7 @@ export const DATA = {
       start: "December 2019",
       end: "September 2022",
       description:
-        "Promoted by the CIO to lead project delivery across systems administration, DBA, and software development. Redesigned campus-wide classroom support during COVID-19 with a 50+ person distributed response team (President's Staff Excellence Award). Implemented IaC and CI/CD, cutting deployment times by 75%. Operational lead for workforce management across a 120-person IT organization.",
+        "Promoted by the CIO from IT Manager to Executive Director, IT Project Delivery, with accountability for priorities, talent, vendors, and delivery across systems administration, database administration, and software development. Served as the CIO's operational lead for workforce management across a 120-person IT organization.\n\nRedesigned campus-wide classroom support during COVID-19 with a 50+ person distributed team and earned the President's Staff Excellence Award. ",
     },
     {
       company: "GE Digital",
@@ -199,19 +197,19 @@ export const DATA = {
       start: "September 2016",
       end: "December 2019",
       description:
-        "Held operating responsibility for a $2.5M annual early-talent program. Replaced a rigid vendor commitment with a flexible consumption model, eliminated $200K in monthly contractor spend by year three, and built a pipeline that was 50% women and 60% people of color. Created a day-three production contribution model that collapsed ramp time from six weeks to three days.",
+        "Held operating responsibility for a $2.5M annual early-talent program, aligning workforce capability, sourcing strategy, and business-unit demand. Replaced a rigid vendor commitment with a flexible consumption model, eliminated $200K in monthly contractor spend by year three, and built a pipeline that was 50% women and 60% people of color. Created a training and onboarding curriculum that collapsed ramp time from six weeks to three days.",
     },
     {
-      company: "Development Career",
+      company: "Capital One, Geocent, Gray Insurance",
       href: "https://github.com/dgaspard",
       badges: ["Software Engineer"],
       location: "Louisiana",
-      title: "Developer / Lead Developer / Engineering Manager",
+      title: "Software Engineer / Lead Java Developer",
       logoUrl: "https://avatar.vercel.sh/early-career?size=40",
       start: "January 2005",
       end: "September 2016",
       description:
-        "Built enterprise software and automation across Capital One, Geocent (Diamond Data Systems), and Gray Insurance — including Capital One's first production marketing workload in its AWS VPC and automated GI Bill benefit-determination correspondence for veterans.",
+        "Built enterprise software and automation across financial services, government benefits, and insurance, including Capital One's first production marketing workload in its AWS VPC and automated GI Bill benefit-determination correspondence for veterans.",
     },
   ],
   education: [
@@ -239,16 +237,15 @@ export const DATA = {
       dates: "2022 - Present",
       active: true,
       description:
-        "Enterprise migration consolidating HR data from 119 federal agencies and providers into Oracle Cloud HCM for 2.3 million employees — owning standards, mapping, validation, readiness, and operational reporting.",
+        "Project Manager for the data migration for consolidating HR data from 119 federal agencies and providers into Oracle Cloud HCM for 2.3 million federal employees. We're marching towards 2 billion dollars in savings each year. ",
       technologies: [
+        "Technical Program Management",
+        "Product Ownership",
         "Oracle Cloud HCM",
-        "Azure",
-        "Data Engineering",
-        "Program Delivery",
         "Federal HR",
       ],
       links: [],
-      image: "/assets/CartoonDustin.png",
+      image: "",
       video: "",
     },
     {
@@ -257,33 +254,31 @@ export const DATA = {
       dates: "2022 - 2024",
       active: true,
       description:
-        "Cloud and operational modernization of a national HR shared-service platform supporting 5.3M+ users and 100+ agencies. Migrated 453M+ documents to Azure ahead of schedule with zero material audit findings and daily releases.",
+        "Led cloud and operational modernization of a national HR shared-service platform supporting 5.3M+ users and 100+ agencies. ",
       technologies: [
-        "Azure",
-        "Cloud Migration",
-        "DevOps",
+        "Cloud Modernization",
         "Product Delivery",
         "Governance",
+        "Azure",
       ],
       links: [],
       image: "",
       video: "",
     },
     {
-      title: "NOLA Tech Talks",
-      href: "https://github.com/dgaspard",
-      dates: "Ongoing",
+      title: "Louisiana Hiring and Engagement Leader",
+      href: "https://excella.com",
+      dates: "2022 - Present",
       active: true,
       description:
-        "Founder and organizer of a monthly New Orleans tech meetup (35+ participants) focused on practical engineering, AI delivery, and community connection.",
-      technologies: ["Community", "AI", "Public Speaking"],
-      links: [
-        {
-          type: "GitHub",
-          href: "https://github.com/dgaspard",
-          icon: <Icons.github className="size-3" />,
-        },
+        "Led all of Excella engagements in Louisiana, which has led 20+ hires and over 1.4 million in state incentives.",
+      technologies: [
+        "Portfolio Leadership",
+        "Stakeholder Alignment",
+        "AI Delivery",
+        "Federal Programs",
       ],
+      links: [],
       image: "",
       video: "",
     },
@@ -293,7 +288,7 @@ export const DATA = {
       title: "NOLA Tech Talks",
       dates: "Ongoing",
       location: "New Orleans, LA",
-      description: "Founder & organizer of a monthly New Orleans tech meetup with 35+ participants.",
+      description: "Founder and organizer of a monthly New Orleans tech meetup with 35+ participants.",
       image: "https://avatar.vercel.sh/nola-tech-talks?size=40",
       links: [],
     },

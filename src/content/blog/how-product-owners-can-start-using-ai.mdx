@@ -1,15 +1,17 @@
 ---
-title: "How product owners can start using AI"
+title: "Using Behavior Driven Development to maintain your AI code over time."
 publishedAt: "2026-12-14"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-24"
 author: "Dustin Gaspard"
 summary: "Start with behavior-driven feature and step files as deterministic context — then generate code against tests you can version, review, and guard in CI."
 image: "/assets/requirements-to-feature-to-steps.png"
 ---
 
-Product owners do not need to become full-time engineers to use AI well. They need a way to turn intent into something machines can execute — and humans can still argue about in plain language.
+AI can write a lot of code. Keeping that code aligned with the product over time is the harder part.
 
-Behavior-driven development (BDD) is that bridge. Product engineers and product owners write scenarios as executable checks. Those checks become deterministic context for AI: not a vague ticket, not a chat transcript that evaporates, but a versioned description of what “done” means.
+Behavior-driven development (BDD) is how you do that. Product owners and product engineers do not need to become full-time implementers to use AI well. They need a way to turn intent into something machines can execute — and humans can still argue about in plain language.
+
+Product engineers and product owners write scenarios as executable checks. Those checks become deterministic context for AI: not a vague ticket, not a chat transcript that evaporates, but a versioned description of what “done” means.
 
 ## From sticky notes to executable intent
 
@@ -30,9 +32,9 @@ I use this pattern in workshops and learning factories. In [Black Tech NOLA: Vib
 Feature files earn their keep beyond “tests”:
 
 - **Maintainability.** Scenarios stay readable when the code churns. The product conversation has a home in the repo.
-- **Surface requirement conflicts.** Contradictory examples fail in the open. Partial fulfillment vs all-or-nothing reservations stops being a hallway debate.
-- **Clarify workflows.** Journey scenarios force the path: last seat taken, invalid input rejected, confirmation returned.
-- **Versioned in GitHub.** Intent is reviewable in pull requests, diffable over time, and recoverable when memory fails.
+- **Requirement conflicts.** Contradictory examples fail in the open. Partial fulfillment versus all-or-nothing reservations stops being a hallway debate.
+- **Clear workflows.** Journey scenarios force the path: last seat taken, invalid input rejected, confirmation returned.
+- **Version history in GitHub.** Intent is reviewable in pull requests, diffable over time, and recoverable when memory fails.
 
 The scarce skill, as I argued in [How AI changes a development team](/blog/how-ai-changes-a-development-team), is deciding what matters. Feature files are one way product people own that decision without waiting for a perfect ticket.
 
@@ -54,7 +56,7 @@ A practical PO workflow:
 4. Use AI to generate application code against those failing scenarios.
 5. Re-run until green. Try the workflow yourself.
 
-That is Path B from the team post — BA/PM (or PO) clarifying intent *before* engineering scales implementation — with executable teeth. It also fights the [square peg](/blog/ai-as-automation-square-peg-workflow) problem: you are not dumping AI speed into an unchanged handoff; you are changing what the handoff *is*.
+That is Path B from the team post — BA/PM (or PO) clarifying intent *before* engineering scales implementation — with executable teeth. It also fights the problem in [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow): you are not dumping AI speed into an unchanged handoff; you are changing what the handoff *is*.
 
 ## Guard the behavior in CI/CD
 
@@ -72,4 +74,8 @@ Automate the boring generation. Keep humans on the interesting judgment: the sce
 
 Pick one workflow. Write three scenarios. Bind the steps. Make the suite fail for the right reason. Then let AI implement against that context — and keep the feature files in GitHub where the team can see them change.
 
-That is how product owners start using AI without surrendering the product.
+That is how you use behavior-driven development to maintain AI-generated code over time, without surrendering the product.
+
+---
+
+Related: [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow) — principles scale; practices and processes often do not. · [How AI changes a development team](/blog/how-ai-changes-a-development-team) — product judgment and platform ownership. · [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) — team pace equals the slowest runner. · [What you're getting right and wrong about software factories.](/blog/what-youre-getting-right-and-wrong-about-software-factories) — automate platform and non-functional requirements, not the ticket or the PR.

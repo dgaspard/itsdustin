@@ -34,7 +34,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           </span>
         </h1>
         <p className="text-sm text-muted-foreground mb-8">
-          My personal reflections about web development, life, and more.
+          Notes on deploying software at scale, changing how teams work, and getting an organization to adopt AI.
         </p>
       </BlurFade>
 

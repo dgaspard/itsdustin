@@ -9,6 +9,10 @@ import remarkGfm from 'remark-gfm';
 import rehypePrettyCode from 'rehype-pretty-code';
 import { remarkCodeMeta } from './src/lib/remark-code-meta.ts';
 import { CONFIG } from './src/data/config.ts';
+import { liveCopyIntegration, liveCopyPlugin } from './plugins/live-copy.mjs';
+import { fileURLToPath } from 'node:url';
+
+const rootDir = fileURLToPath(new URL('.', import.meta.url));
 
 /** @type {import('rehype-pretty-code').Options} */
 const prettyCodeOptions = {
@@ -27,7 +31,7 @@ export default defineConfig({
   adapter: cloudflare(),
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), liveCopyPlugin(rootDir)],
   },
 
   integrations: [
@@ -38,6 +42,7 @@ export default defineConfig({
       syntaxHighlight: false,
     }),
     sitemap(),
+    liveCopyIntegration(rootDir),
   ],
 
   markdown: {

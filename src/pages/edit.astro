@@ -1,0 +1,97 @@
+---
+export const prerender = true;
+import { getCollection } from "astro:content";
+import { sortPostsNewestFirst } from "@/lib/blog";
+import LiveEditor from "@/components/LiveEditor";
+import { CONFIG } from "@/data/config";
+import "../styles/global.css";
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect("/");
+}
+
+const allPosts = await getCollection("blog");
+const blogPosts = sortPostsNewestFirst(allPosts)
+  .slice(0, 5)
+  .map((post) => ({
+    id: post.id,
+    title: post.data.title,
+    publishedAt: post.data.publishedAt,
+    summary: post.data.summary,
+  }));
+
+const { light, dark, radius } = CONFIG.theme;
+const { baseFontSize } = CONFIG.typography;
+---
+
+<html lang="en" style={`font-size: ${baseFontSize}%;`}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit site text</title>
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (
+            theme === "dark" ||
+            (!theme &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <style
+      set:html={`
+      :root {
+        --radius: ${radius};
+        --background: ${light.background};
+        --foreground: ${light.foreground};
+        --card: ${light.card};
+        --card-foreground: ${light.cardForeground};
+        --popover: ${light.popover};
+        --popover-foreground: ${light.popoverForeground};
+        --primary: ${light.primary};
+        --primary-foreground: ${light.primaryForeground};
+        --secondary: ${light.secondary};
+        --secondary-foreground: ${light.secondaryForeground};
+        --muted: ${light.muted};
+        --muted-foreground: ${light.mutedForeground};
+        --accent: ${light.accent};
+        --accent-foreground: ${light.accentForeground};
+        --destructive: ${light.destructive};
+        --border: ${light.border};
+        --input: ${light.input};
+        --ring: ${light.ring};
+      }
+      .dark {
+        --background: ${dark.background};
+        --foreground: ${dark.foreground};
+        --card: ${dark.card};
+        --card-foreground: ${dark.cardForeground};
+        --popover: ${dark.popover};
+        --popover-foreground: ${dark.popoverForeground};
+        --primary: ${dark.primary};
+        --primary-foreground: ${dark.primaryForeground};
+        --secondary: ${dark.secondary};
+        --secondary-foreground: ${dark.secondaryForeground};
+        --muted: ${dark.muted};
+        --muted-foreground: ${dark.mutedForeground};
+        --accent: ${dark.accent};
+        --accent-foreground: ${dark.accentForeground};
+        --destructive: ${dark.destructive};
+        --border: ${dark.border};
+        --input: ${dark.input};
+        --ring: ${dark.ring};
+      }
+    `}
+    ></style>
+  </head>
+  <body class="min-h-screen bg-background font-sans antialiased">
+    <LiveEditor client:only="react" blogPosts={blogPosts} />
+  </body>
+</html>

@@ -1,7 +1,7 @@
 ---
 title: "How AI changes a development team"
 publishedAt: "2026-12-12"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 author: "Dustin Gaspard"
 summary: "When coding gets cheap, redesign the team around what to build and how you own the system — product judgment, platform craft, and a tighter org chart."
 image: "/assets/traditional-vs-ai-development-team.png"
@@ -9,20 +9,20 @@ image: "/assets/traditional-vs-ai-development-team.png"
 
 Once coding is less scarce, the scarce work moves upstream: deciding what is worth building — and owning what ships.
 
-This continues from [AI as automation: square peg, round workflow](/blog/ai-as-automation-square-peg-workflow), where the point is that bolting AI onto yesterday’s SDLC just floods the same bottlenecks. Here is what changes on the team itself.
+This continues from [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow), where the point is that bolting AI onto yesterday’s SDLC just floods the same bottlenecks. Here is what changes on the team itself.
 
 ## What to build (two possibilities)
 
 I see two healthy paths. They are easy to blur — and they are not the same. Teams can run either, or both:
 
 1. **Path A — Engineers deepen domain and product ownership.** Developers lean into the business problem themselves. With AI as leverage, they explore options, make more design and product decisions, and spend less time waiting for a fully pre-chewed ticket.
-2. **Path B — BAs / PMs prototype before engineering.** Business analysts and product managers use AI to sketch flows, poke at the codebase, and clarify intent *before* they bring work to engineering. The handoff starts with a working sketch, not a vague wish list.
+2. **Path B — BAs/PMs prototype before engineering.** Business analysts and product managers use AI to sketch flows, poke at the codebase, and clarify intent *before* they bring work to engineering. The handoff starts with a working sketch, not a vague wish list.
 
 Either path changes the team. The scarce skill is no longer typing the first draft. It is deciding what matters — whether that judgment sits deeper with engineers, or arrives clearer from BA/PM prototypes — then hardening what should survive contact with production.
 
 ## Code review expands into platform responsibility
 
-[Code review](https://google.github.io/eng-practices/review/) was never only about style. With AI-assisted PRs getting larger and more frequent, review has to widen or it becomes the new bottleneck — the same pattern DORA research keeps pointing at when delivery performance stalls behind process and system constraints ([DORA](https://dora.dev/research/2024/dora-report/)).
+[Code review](https://google.github.io/eng-practices/review/) was never only about style. With AI-assisted PRs getting larger and more frequent, review has to widen or it becomes the new bottleneck — the same pattern DORA research keeps pointing at: AI amplifies the system you already have, and local speed gets lost when the underlying workflow and platform do not keep up ([DORA 2025](https://dora.dev/research/2025/dora-report/)).
 
 That widening is system judgment. Architecture fit. Logging and observability. Debugging paths. Security and threat boundaries. Governance and policy. Integration contracts. Deployment readiness. Review stops being “does this look right?” and becomes “does this belong in the system?”
 
@@ -49,4 +49,4 @@ Automate everything you can. Then redesign the team for what automation cannot o
 
 ---
 
-Related: [AI as automation: square peg, round workflow](/blog/ai-as-automation-square-peg-workflow) — why bolting AI onto an unchanged SDLC is a square peg. · [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) — team pace equals the slowest runner. · [How product owners can start using AI](/blog/how-product-owners-can-start-using-ai) — BDD as the PO on-ramp.
+Related: [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow) — principles scale; practices and processes often do not. · [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) — team pace equals the slowest runner. · [Using Behavior Driven Development to maintain your AI code over time.](/blog/how-product-owners-can-start-using-ai) — BDD feature and step files as lasting AI context. · [What you're getting right and wrong about software factories.](/blog/what-youre-getting-right-and-wrong-about-software-factories) — automate platform and non-functional requirements, not the ticket or the PR.
