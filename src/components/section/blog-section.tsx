@@ -1,21 +1,35 @@
+import { useEffect, useMemo, useState } from "react";
 import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
+import { BLOG_PAGE_SIZE, type BlogPostPreview } from "@/lib/blog";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
-export interface BlogPostPreview {
-  id: string;
-  title: string;
-  publishedAt: string;
-  summary?: string;
-}
+export type { BlogPostPreview };
 
 interface BlogSectionProps {
   posts: BlogPostPreview[];
 }
 
 export default function BlogSection({ posts }: BlogSectionProps) {
+  const [page, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pagePosts = useMemo(() => {
+    const start = (currentPage - 1) * BLOG_PAGE_SIZE;
+    return posts.slice(start, start + BLOG_PAGE_SIZE);
+  }, [posts, currentPage]);
+
+  useEffect(() => {
+    setPage((current) => Math.min(current, totalPages));
+  }, [totalPages]);
+
+  const goToPage = (nextPage: number) => {
+    setPage(nextPage);
+    document.getElementById("blog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section id="blog">
       <div className="flex min-h-0 flex-col gap-y-8">
@@ -40,14 +54,14 @@ export default function BlogSection({ posts }: BlogSectionProps) {
         </div>
 
         <div className="flex flex-col gap-5 max-w-[800px] mx-auto w-full">
-          {posts.map((post, id) => (
+          {pagePosts.map((post, id) => (
             <BlurFade key={post.id} delay={BLUR_FADE_DELAY * 12 + id * 0.05}>
               <a
                 className="flex items-start gap-x-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 href={`/blog/${post.id}`}
               >
                 <span className="text-xs font-mono tabular-nums font-medium mt-[5px] text-muted-foreground">
-                  {String(posts.length - id).padStart(2, "0")}.
+                  {String(post.number).padStart(2, "0")}.
                 </span>
                 <div className="flex flex-col gap-y-1.5 flex-1 min-w-0">
                   <p className="tracking-tight text-lg font-medium">
@@ -70,6 +84,42 @@ export default function BlogSection({ posts }: BlogSectionProps) {
             </BlurFade>
           ))}
         </div>
+
+        {totalPages > 1 ? (
+          <div className="flex gap-3 flex-row items-center justify-between max-w-[800px] mx-auto w-full">
+            <div className="text-sm text-muted-foreground">
+              Page {currentPage} of {totalPages}
+            </div>
+            <div className="flex gap-2 sm:justify-end">
+              {currentPage > 1 ? (
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage - 1)}
+                  className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Previous
+                </button>
+              ) : (
+                <span className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
+                  Previous
+                </span>
+              )}
+              {currentPage < totalPages ? (
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage + 1)}
+                  className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Next
+                </button>
+              ) : (
+                <span className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg opacity-50 cursor-not-allowed">
+                  Next
+                </span>
+              )}
+            </div>
+          </div>
+        ) : null}
 
         <div className="flex justify-center">
           <a

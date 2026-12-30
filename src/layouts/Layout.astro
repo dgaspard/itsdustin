@@ -11,6 +11,8 @@ interface Props {
   image?: string;
   canonicalURL?: string;
   robots?: string;
+  ogType?: "website" | "article";
+  socialTitle?: string;
 }
 
 const {
@@ -19,11 +21,14 @@ const {
   image,
   canonicalURL = Astro.url.href,
   robots = CONFIG.seo.robots,
+  ogType = "website",
+  socialTitle,
 } = Astro.props;
 
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.name)
   : DATA.name;
+const shareTitle = socialTitle ?? pageTitle;
 const ogImage = image
   ? image.startsWith("http")
     ? image
@@ -125,9 +130,9 @@ const { baseFontSize } = CONFIG.typography;
     />
 
     <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={pageTitle} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={DATA.name} />
     <meta property="og:locale" content={CONFIG.site.locale} />
@@ -135,7 +140,9 @@ const { baseFontSize } = CONFIG.typography;
 
     <!-- Twitter -->
     <meta name="twitter:card" content={CONFIG.seo.twitterCard} />
-    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:site" content={CONFIG.site.twitterHandle} />
+    <meta name="twitter:creator" content={CONFIG.site.twitterHandle} />
+    <meta name="twitter:title" content={shareTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
   </head>

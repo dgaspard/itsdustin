@@ -44,6 +44,7 @@ export type LiveBlogPost = {
   title: string;
   publishedAt: string;
   summary?: string;
+  number: number;
 };
 
 export type LivePreviewPayload = {

@@ -6,6 +6,23 @@ type BlogLike = {
   };
 };
 
+type BlogPreviewSource = BlogLike & {
+  data: BlogLike["data"] & {
+    title: string;
+    summary?: string;
+  };
+};
+
+export const BLOG_PAGE_SIZE = 5;
+
+export type BlogPostPreview = {
+  id: string;
+  title: string;
+  publishedAt: string;
+  summary?: string;
+  number: number;
+};
+
 /** Newest published date first; ties break on updatedAt, then id. */
 export function sortPostsNewestFirst<T extends BlogLike>(posts: T[]): T[] {
   return [...posts].sort((a, b) => {
@@ -20,4 +37,16 @@ export function sortPostsNewestFirst<T extends BlogLike>(posts: T[]): T[] {
 
     return b.id.localeCompare(a.id);
   });
+}
+
+/** Newest first, with a stable number: the oldest post is 1, the newest is N. */
+export function toBlogPostPreviews(posts: BlogPreviewSource[]): BlogPostPreview[] {
+  const sorted = sortPostsNewestFirst(posts);
+  return sorted.map((post, index) => ({
+    id: post.id,
+    title: post.data.title,
+    publishedAt: post.data.publishedAt,
+    summary: post.data.summary,
+    number: sorted.length - index,
+  }));
 }

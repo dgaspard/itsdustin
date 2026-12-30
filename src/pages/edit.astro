@@ -1,7 +1,7 @@
 ---
 export const prerender = true;
 import { getCollection } from "astro:content";
-import { sortPostsNewestFirst } from "@/lib/blog";
+import { toBlogPostPreviews } from "@/lib/blog";
 import LiveEditor from "@/components/LiveEditor";
 import { CONFIG } from "@/data/config";
 import "../styles/global.css";
@@ -11,14 +11,7 @@ if (!import.meta.env.DEV) {
 }
 
 const allPosts = await getCollection("blog");
-const blogPosts = sortPostsNewestFirst(allPosts)
-  .slice(0, 5)
-  .map((post) => ({
-    id: post.id,
-    title: post.data.title,
-    publishedAt: post.data.publishedAt,
-    summary: post.data.summary,
-  }));
+const blogPosts = toBlogPostPreviews(allPosts);
 
 const { light, dark, radius } = CONFIG.theme;
 const { baseFontSize } = CONFIG.typography;

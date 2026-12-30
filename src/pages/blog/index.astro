@@ -2,10 +2,10 @@
 import Layout from "@/layouts/Layout.astro";
 import BlogList from "@/components/BlogList";
 import { getCollection } from "astro:content";
-import { sortPostsNewestFirst } from "@/lib/blog";
+import { BLOG_PAGE_SIZE, sortPostsNewestFirst } from "@/lib/blog";
 import { paginate, normalizePage } from "@/lib/pagination";
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = BLOG_PAGE_SIZE;
 
 const allPosts = await getCollection("blog");
 const sortedPosts = sortPostsNewestFirst(allPosts);

@@ -1,10 +1,10 @@
 ---
-title: "Using Behavior Driven Development to maintain your AI code over time."
+title: "Product owners: put AI requirements in Git, not JIRA"
 publishedAt: "2026-12-14"
 updatedAt: "2026-12-24"
 author: "Dustin Gaspard"
 summary: "Start with behavior-driven feature and step files as deterministic context — then generate code against tests you can version, review, and guard in CI."
-image: "/assets/requirements-to-feature-to-steps.png"
+image: "/assets/og/product-owners-put-ai-requirements-in-git-not-jira.png"
 ---
 
 AI can write a lot of code. Keeping that code aligned with the product over time is the harder part.
@@ -36,7 +36,7 @@ Feature files earn their keep beyond “tests”:
 - **Clear workflows.** Journey scenarios force the path: last seat taken, invalid input rejected, confirmation returned.
 - **Version history in GitHub.** Intent is reviewable in pull requests, diffable over time, and recoverable when memory fails.
 
-The scarce skill, as I argued in [How AI changes a development team](/blog/how-ai-changes-a-development-team), is deciding what matters. Feature files are one way product people own that decision without waiting for a perfect ticket.
+The scarce skill, as I argued in [When coding gets cheap, the team has to change](/blog/how-ai-changes-a-development-team), is deciding what matters. Feature files are one way product people own that decision without waiting for a perfect ticket.
 
 ## Skip the JIRA story hop
 
@@ -56,13 +56,13 @@ A practical PO workflow:
 4. Use AI to generate application code against those failing scenarios.
 5. Re-run until green. Try the workflow yourself.
 
-That is Path B from the team post — BA/PM (or PO) clarifying intent *before* engineering scales implementation — with executable teeth. It also fights the problem in [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow): you are not dumping AI speed into an unchanged handoff; you are changing what the handoff *is*.
+That is Path B from the team post — BA/PM (or PO) clarifying intent *before* engineering scales implementation — with executable teeth. It also fights the problem in [Stop bolting AI onto yesterday's Agile process](/blog/ai-as-automation-square-peg-workflow): you are not dumping AI speed into an unchanged handoff; you are changing what the handoff *is*.
 
 ## Guard the behavior in CI/CD
 
 Once feature and step files are the contract, treat them like production policy.
 
-CI/CD can lock who may change them — specific people, specific agents, specific commands. CODEOWNERS, protected paths, required checks, and agent allowlists are not bureaucracy for their own sake. They keep the deterministic context from drifting under a flood of AI diffs. The pack still moves at the pace of its shared rules; as [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) puts it, individual speed without system redesign just makes the rope more obvious.
+CI/CD can lock who may change them — specific people, specific agents, specific commands. CODEOWNERS, protected paths, required checks, and agent allowlists are not bureaucracy for their own sake. They keep the deterministic context from drifting under a flood of AI diffs. The pack still moves at the pace of its shared rules; as [Why AI doesn't make your team move faster](/blog/why-ai-doesnt-make-your-team-move-faster) puts it, individual speed without system redesign just makes the rope more obvious.
 
 ## What platform engineering still owns
 
@@ -78,4 +78,4 @@ That is how you use behavior-driven development to maintain AI-generated code ov
 
 ---
 
-Related: [Agile principles scale. Agile practices and processes do not](/blog/ai-as-automation-square-peg-workflow) — principles scale; practices and processes often do not. · [How AI changes a development team](/blog/how-ai-changes-a-development-team) — product judgment and platform ownership. · [Why AI doesn't make your team move faster.](/blog/why-ai-doesnt-make-your-team-move-faster) — team pace equals the slowest runner. · [What you're getting right and wrong about software factories.](/blog/what-youre-getting-right-and-wrong-about-software-factories) — automate platform and non-functional requirements, not the ticket or the PR.
+Related: [Stop bolting AI onto yesterday's Agile process](/blog/ai-as-automation-square-peg-workflow) — principles scale; practices and processes often do not. · [When coding gets cheap, the team has to change](/blog/how-ai-changes-a-development-team) — product judgment and platform ownership. · [Why AI doesn't make your team move faster](/blog/why-ai-doesnt-make-your-team-move-faster) — team pace equals the slowest runner. · [Your AI software factory is pointed at the wrong work](/blog/what-youre-getting-right-and-wrong-about-software-factories) — automate platform and non-functional requirements, not the ticket or the PR.

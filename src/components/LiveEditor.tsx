@@ -158,7 +158,7 @@ export default function LiveEditor({ blogPosts }: LiveEditorProps) {
             />
           </Group>
 
-          <Group title="Selected programs">
+          <Group title="More about me">
             <Field
               label="Label"
               value={copy.sections.projects.label}

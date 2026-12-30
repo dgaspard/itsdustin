@@ -23,8 +23,11 @@ export async function getStaticPaths() {
 }
 
 const { post, previousPost, nextPost } = Astro.props;
-const { title, publishedAt, summary, image } = post.data;
+const { title, publishedAt, updatedAt, author, summary, image } = post.data;
 const slug = post.id;
+const shareUrl = `${DATA.url}/blog/${slug}`;
+const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`;
 
 const { Content } = await render(post);
 
@@ -33,17 +36,17 @@ const jsonLd = JSON.stringify({
   "@type": "BlogPosting",
   headline: title,
   datePublished: publishedAt,
-  dateModified: publishedAt,
+  dateModified: updatedAt ?? publishedAt,
   description: summary,
   image: image
     ? image.startsWith("http")
       ? image
       : `${DATA.url}${image}`
-    : `${DATA.url}/og_image.png`,
-  url: `${DATA.url}/blog/${slug}`,
+    : `${DATA.url}${DATA.ogImage}`,
+  url: shareUrl,
   author: {
     "@type": "Person",
-    name: DATA.name,
+    name: author ?? DATA.name,
   },
 }).replace(/</g, "\\u003c");
 ---
@@ -52,7 +55,9 @@ const jsonLd = JSON.stringify({
   title={title}
   description={summary}
   image={image}
-  canonicalURL={`${DATA.url}/blog/${slug}`}
+  canonicalURL={shareUrl}
+  ogType="article"
+  socialTitle={title}
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -75,8 +80,29 @@ const jsonLd = JSON.stringify({
         {title}
       </h1>
       <p class="text-sm text-muted-foreground">
-        {formatDate(publishedAt)}
+        {author ?? DATA.name} · {formatDate(publishedAt)}
       </p>
+      {summary ? (
+        <p class="text-base text-muted-foreground text-pretty">{summary}</p>
+      ) : null}
+      <div class="flex flex-wrap gap-2">
+        <a
+          href={linkedInShare}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1"
+        >
+          Share on LinkedIn
+        </a>
+        <a
+          href={xShare}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1"
+        >
+          Share on X
+        </a>
+      </div>
     </div>
     <div class="my-6 flex w-full items-center">
       <div

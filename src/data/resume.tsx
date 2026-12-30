@@ -31,22 +31,22 @@ export const DATA = {
   ogImage: "/assets/CartoonDustin.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
-    projects: {
-      order: 2,
-      enabled: true,
-      label: "Selected programs",
-      heading: "Delivery at national scale",
-      text: "Recent Work",
-    },
-    work: { order: 3, enabled: true, heading: "Experience", presentLabel: "Present" },
-    skills: { order: 4, enabled: true, heading: "Leadership focus" },
     blog: {
-      order: 5,
+      order: 2,
       enabled: true,
       label: "Writing",
       heading: "AI, delivery, and the SDLC",
       text: "Notes on deploying software at scale, changing how teams work, and getting an organization to adopt AI.",
     },
+    projects: {
+      order: 3,
+      enabled: true,
+      label: "More about me",
+      heading: "Delivery at national scale",
+      text: "Recent Work",
+    },
+    work: { order: 4, enabled: true, heading: "Experience", presentLabel: "Present" },
+    skills: { order: 5, enabled: true, heading: "Leadership focus" },
     talks: {
       order: 6,
       enabled: true,
