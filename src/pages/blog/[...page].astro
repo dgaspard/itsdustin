@@ -3,16 +3,24 @@ import Layout from "@/layouts/Layout.astro";
 import BlogList from "@/components/BlogList";
 import { getCollection } from "astro:content";
 import { BLOG_PAGE_SIZE, sortPostsNewestFirst } from "@/lib/blog";
-import { paginate, normalizePage } from "@/lib/pagination";
+import { paginate } from "@/lib/pagination";
+
+// Prebuilds /blog and /blog/page/2, /blog/page/3, ...
+export async function getStaticPaths() {
+  const total = (await getCollection("blog")).length;
+  const totalPages = Math.max(1, Math.ceil(total / BLOG_PAGE_SIZE));
+  return Array.from({ length: totalPages }, (_, i) => ({
+    params: { page: i === 0 ? undefined : `page/${i + 1}` },
+    props: { currentPage: i + 1 },
+  }));
+}
 
 const PAGE_SIZE = BLOG_PAGE_SIZE;
+const { currentPage } = Astro.props;
 
 const allPosts = await getCollection("blog");
 const sortedPosts = sortPostsNewestFirst(allPosts);
 
-const pageParam = Astro.url.searchParams.get("page") ?? undefined;
-const totalPages = Math.ceil(sortedPosts.length / PAGE_SIZE);
-const currentPage = normalizePage(pageParam, totalPages);
 const { items: paginatedPosts, pagination } = paginate(sortedPosts, {
   page: currentPage,
   pageSize: PAGE_SIZE,

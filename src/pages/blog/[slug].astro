@@ -3,6 +3,7 @@ export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { DATA } from "@/data/resume";
+import { CONFIG } from "@/data/config";
 import { sortPostsNewestFirst } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
@@ -25,7 +26,7 @@ export async function getStaticPaths() {
 const { post, previousPost, nextPost } = Astro.props;
 const { title, publishedAt, updatedAt, author, summary, image } = post.data;
 const slug = post.id;
-const shareUrl = `${DATA.url}/blog/${slug}`;
+const shareUrl = `${CONFIG.site.url}/blog/${slug}`;
 const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
 const xShare = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`;
 
@@ -41,8 +42,8 @@ const jsonLd = JSON.stringify({
   image: image
     ? image.startsWith("http")
       ? image
-      : `${DATA.url}${image}`
-    : `${DATA.url}${DATA.ogImage}`,
+      : `${CONFIG.site.url}${image}`
+    : `${CONFIG.site.url}${DATA.ogImage}`,
   url: shareUrl,
   author: {
     "@type": "Person",

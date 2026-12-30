@@ -3,7 +3,8 @@ export const CONFIG = {
   // Site Settings
   // ---------------------------------------------------------------------------
   site: {
-    url: "https://dustingaspard.com",
+    // Set SITE_URL at build time to the public address of the site.
+    url: (process.env.SITE_URL || "http://localhost:4321").replace(/\/$/, ""),
     locale: "en_US",
     twitterHandle: "@dustingaspard",
   },

@@ -36,6 +36,7 @@ export default function CommentSection({ slug }: { slug: string }) {
 
   const loadCaptcha = async () => {
     const response = await fetch("/api/captcha");
+    if (!response.ok) throw new Error("Captcha unavailable");
     const data = (await response.json()) as CaptchaChallenge;
     setCaptcha(data);
     setAnswer("");
@@ -50,6 +51,7 @@ export default function CommentSection({ slug }: { slug: string }) {
           fetch(`/api/comments?slug=${encodeURIComponent(slug)}`),
           loadCaptcha(),
         ]);
+        if (!commentsResponse.ok) throw new Error("Comments unavailable");
         const data = (await commentsResponse.json()) as {
           comments?: BlogComment[];
         };
@@ -88,21 +90,20 @@ export default function CommentSection({ slug }: { slug: string }) {
         }),
       });
       const data = (await response.json()) as {
-        comment?: BlogComment;
+        status?: string;
         error?: string;
       };
-      if (!response.ok || !data.comment) {
+      if (!response.ok || data.status !== "pending") {
         setStatus(data.error || "Could not save that comment.");
         await loadCaptcha();
         return;
       }
-      setComments((current) => [...current, data.comment!]);
       setBody("");
-      setStatus("Comment posted.");
+      setStatus("Thanks! Your comment will appear after it's approved.");
       await loadCaptcha();
     } catch {
       setStatus("Could not save that comment.");
-      await loadCaptcha();
+      await loadCaptcha().catch(() => {});
     } finally {
       setSubmitting(false);
     }
@@ -112,7 +113,7 @@ export default function CommentSection({ slug }: { slug: string }) {
     <section id="comments" className="mt-12 border-t border-border pt-8 pb-28">
       <h2 className="text-xl font-semibold tracking-tight">Comments</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        No account needed. Solve the captcha to post. Your email stays private
+        No account needed. Comments appear after approval. Your email stays private
         so I can reply.
       </p>
 
@@ -201,14 +202,14 @@ export default function CommentSection({ slug }: { slug: string }) {
           </label>
           <button
             type="button"
-            onClick={() => loadCaptcha()}
+            onClick={() => loadCaptcha().catch(() => {})}
             className="rounded-lg border border-border px-3 py-2 text-sm text-muted-foreground hover:text-foreground"
           >
             New captcha
           </button>
         </div>
         {status ? (
-          <p className="text-sm text-muted-foreground">{status}</p>
+          <p role="status" className="text-sm text-muted-foreground">{status}</p>
         ) : null}
         <button
           type="submit"

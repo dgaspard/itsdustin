@@ -5,6 +5,7 @@
 
 # build output
 dist/
+test-results/
 
 # generated types
 .astro/
@@ -30,3 +31,4 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+api/local.settings.json

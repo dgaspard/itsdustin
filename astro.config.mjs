@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
@@ -26,12 +25,22 @@ const prettyCodeOptions = {
 // https://astro.build/config
 export default defineConfig({
   site: CONFIG.site.url,
-  output: 'server',
-
-  adapter: cloudflare(),
+  output: 'static',
 
   vite: {
-    plugins: [tailwindcss(), liveCopyPlugin(rootDir)],
+    plugins: [
+      tailwindcss(),
+      liveCopyPlugin(rootDir),
+      {
+        name: 'local-comments-api',
+        apply: 'serve',
+        async configureServer(server) {
+          const { localApi } = await import('./scripts/local-api.mjs');
+          const api = localApi({ admin: true });
+          server.middlewares.use((req, res, next) => (req.url?.startsWith('/api/') ? api(req, res) : next()));
+        },
+      },
+    ],
   },
 
   integrations: [
@@ -41,7 +50,7 @@ export default defineConfig({
       rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
       syntaxHighlight: false,
     }),
-    sitemap(),
+    sitemap({ filter: (page) => !/\/comments\/?$/.test(page) }),
     liveCopyIntegration(rootDir),
   ],
 

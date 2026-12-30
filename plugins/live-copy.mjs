@@ -360,6 +360,10 @@ export function liveCopyIntegration(rootDir) {
   return {
     name: "starfolio-live-copy",
     hooks: {
+      // The editor only exists in local development.
+      "astro:config:setup": ({ command, injectRoute }) => {
+        if (command === "dev") injectRoute({ pattern: "/edit", entrypoint: `${rootDir}/src/pages/_edit.astro` });
+      },
       "astro:server:setup": ({ server }) => {
         attachLiveCopyMiddleware(server, rootDir);
       },

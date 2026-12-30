@@ -8,7 +8,6 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)](https://ui.shadcn.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/webrating/starfolio)
 
 [**Live Demo**](https://astro-portfolio-template.stackrater.io) · [Report Bug](https://github.com/webrating/starfolio/issues) · [Request Feature](https://github.com/webrating/starfolio/issues)
 
@@ -34,7 +33,7 @@ A developer portfolio template that doesn't make you hunt through twenty compone
 - **Type-safe** - TypeScript throughout, including your resume data
 - **Variable fonts** - swap fonts in seconds via Fontsource
 - **Responsive design** - mobile-first, looks great everywhere
-- **Cloudflare Pages adapter** - pre-configured, swappable for Vercel / Netlify / Node
+- **Azure Static Web Apps** - static pages with moderated comments in Azure Functions
 
 ## Three files, one portfolio
 
@@ -50,21 +49,38 @@ A developer portfolio template that doesn't make you hunt through twenty compone
 - [React](https://react.dev) - interactive islands
 - [Tailwind CSS v4](https://tailwindcss.com) - styling
 - [shadcn/ui](https://ui.shadcn.com) - UI components
-- [Cloudflare Pages](https://pages.cloudflare.com) - deployment adapter (swappable)
+- [Azure Static Web Apps](https://azure.microsoft.com/products/app-service/static) - hosting
 - [pnpm](https://pnpm.io) - package manager
 
 ## Quick start
 
-**Prerequisites:** Node.js >= 22.12.0, pnpm
+**Prerequisites:** Node.js >= 22.18.0, pnpm
 
 ```bash
-git clone https://github.com/webrating/starfolio
-cd starfolio
+git clone https://github.com/dgaspard/itsdustin
+cd itsdustin
 pnpm install
 pnpm dev
 ```
 
 Open <http://localhost:4321>.
+
+## Tests
+
+Cucumber scenarios in `features/` check that every homepage section and blog post renders and that links work. They check structure only, so you can edit wording freely. New posts in `src/content/blog/` are picked up automatically. If you add or disable a homepage section, update the list in `features/homepage.feature`.
+
+```bash
+pnpm exec playwright install chromium   # once
+pnpm test         # API unit tests, rendering, internal links, deployment checks
+pnpm test:links   # external links, needs internet access
+```
+
+Both commands build the site and serve it locally with an in-memory comments API. Reports are written to `test-results/`. To check the live site, set `BASE_URL` and `DEPLOY_ENV`:
+
+```bash
+BASE_URL=$(gh variable get SITE_URL -R dgaspard/itsdustin) DEPLOY_ENV=production \
+  EXPECTED_COMMIT=$(git rev-parse origin/master) pnpm exec cucumber-js
+```
 
 ## Customizing your portfolio
 
@@ -76,7 +92,6 @@ Edit the `DATA` object:
 export const DATA = {
   name: "Your Name",
   initials: "YN",
-  url: "https://yoursite.com",
   location: "Your City",
   description: "One-line bio shown in meta and hero",
   summary: "Longer about section, supports markdown links",
@@ -99,7 +114,7 @@ Replace the placeholder logos in `public/` with your own.
 ```ts
 export const CONFIG = {
   site: {
-    url: "https://yoursite.com",   // must match astro.config.mjs site
+    url: process.env.SITE_URL,     // set by the SITE_URL GitHub variable in CI
     locale: "en_US",
     twitterHandle: "@yourhandle",
   },
@@ -168,11 +183,65 @@ You need both a sans and a mono font. The mono font (`--font-mono`) is used for 
 
 ## Deployment
 
-Pre-configured for **Cloudflare Workers or Pages** via `@astrojs/cloudflare`. Run `pnpm build` and deploy the `dist/` folder.
+The site runs on Azure Static Web Apps (Free) in the `rg-itsdustin` resource group. Pages are static. Comments go through Azure Functions in `api/` and are stored in Azure Table Storage (single-copy LRS, no backups).
 
-To use a different host, swap the adapter in `astro.config.mjs` - see [Astro adapters](https://docs.astro.build/en/guides/deploy/).
+Every push to `master` runs `.github/workflows/deploy.yml`:
 
-Starfolio works with any Astro-supported deploy target: **Vercel**, **Netlify**, **Cloudflare Pages**, **GitHub Pages**, **Node**, or static hosting.
+1. Build once and run the full test suite locally.
+2. Deploy that build to the `staging` environment and test it there, including submitting a comment.
+3. Deploy the same build to production and test it again.
+4. If the production tests fail, redeploy the last good build and fail the run.
+
+GitHub signs in to Azure with OIDC from the `production` environment, which only `master` can use. External links are checked weekly by `.github/workflows/links.yml`.
+
+### One-time setup
+
+```bash
+az login && gh auth login
+infra/setup.sh you@example.com   # address for the $5 monthly budget alert
+```
+
+Then grant yourself access to moderation and open the link it prints:
+
+```bash
+az staticwebapp users invite -g rg-itsdustin -n itsdustin \
+  --authentication-provider GitHub --user-details dgaspard --roles admin \
+  --domain "$(gh variable get SITE_URL -R dgaspard/itsdustin | sed 's#https://##')" --invitation-expiration-in-hours 24
+```
+
+### Moderating comments
+
+New comments stay hidden until you approve them at `/comments`. There are no email alerts, so check it now and then. Locally, `pnpm dev` keeps comments in memory and lets you into `/comments` without signing in.
+
+### Rolling back
+
+Rerun the pipeline for an earlier commit, or revert the bad commit and push:
+
+```bash
+gh workflow run deploy.yml -R dgaspard/itsdustin --ref master -f ref=<full commit sha>
+```
+
+### Rotating secrets
+
+The API reads storage with a token limited to its own table. Tokens last one year. Rotate them before they expire, or right away if one leaks:
+
+```bash
+infra/secrets.sh production
+infra/secrets.sh staging
+```
+
+To revoke leaked tokens immediately, regenerate the storage key first, then run both commands:
+
+```bash
+az storage account keys renew -g rg-itsdustin --key primary \
+  -n "$(az storage account list -g rg-itsdustin --query '[0].name' -o tsv)"
+```
+
+### Adding a custom domain
+
+1. In the Azure portal, open the `itsdustin` Static Web App, choose **Custom domains**, and add the DNS records it asks for.
+2. Run `gh variable set SITE_URL -R dgaspard/itsdustin -b https://your-domain.com`.
+3. Run `gh workflow run deploy.yml -R dgaspard/itsdustin --ref master` to rebuild with the new address.
 
 ## Project structure
 

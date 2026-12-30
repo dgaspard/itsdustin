@@ -20,11 +20,10 @@ import { Cucumber } from "@/components/ui/svgs/cucumber";
 export const DATA = {
   name: "Dustin Gaspard",
   initials: "DG",
-  url: "https://dustingaspard.com",
   location: "New Orleans, LA",
   locationLink: "https://www.google.com/maps/place/new+orleans+la",
   description:
-    "I help engineering teams adopt AI in the way they build and ship software, through workshops, talks, and working examples.\n\nI've spent 20+ years building software and leading engineering, product, and delivery teams.\n\nInterested in AI adoption, a workshop, or a talk? Reach me at dustin.gaspard@excella.com",
+    "I help regulated enterprises and government adopt AI to ship software and transform business processes.\n\nI've spent 20+ years building software and leading engineering, product, and delivery teams.\n\nWorking on AI adoption in your organization? Reach me at dustin.gaspard@excella.com",
   summary:
     "I started as a software engineer and now lead delivery for federal platforms used by millions of people. Along the way I learned that new tools only pay off when teams understand them and trust what they produce. At GE Digital, the onboarding curriculum I created cut ramp time from six weeks to three days.\n\nToday I write, speak, and teach about putting AI to work in real engineering teams. I also founded NOLA Tech Talks, a monthly meetup in New Orleans. Here you'll find my writing, hands-on tutorials, talks, and the code behind them.",
   avatarUrl: "/assets/CartoonDustin.png",
