@@ -1,0 +1,231 @@
+---
+title: "Tutorial: stop AI agents from editing your tests"
+publishedAt: "2026-12-30"
+updatedAt: "2026-12-30"
+author: "Dustin Gaspard"
+summary: "Build a small guard in Node.js that fingerprints your approved tests, catches edits and skipped checks, and fails the build when an AI agent changes the rules."
+image: "/assets/og/keep-ai-agents-out-of-your-tests.png"
+---
+
+An AI coding agent wants the tests to pass. Usually it gets there by fixing the code. Sometimes it gets there by changing the expected value, deleting an assertion, or skipping the test. The build is green either way.
+
+Telling the agent "don't touch the tests" in a prompt helps. A check that fails the build is stronger. In this tutorial you will build that check in about 60 lines of JavaScript.
+
+![FREEZE THE TESTS. Comic of cute robots showing a person freezing approved tests, a robot trying to edit one, and a guard blocking the change](/assets/keep-ai-agents-out-of-your-tests.png)
+
+This is a simplified version of the guard in my [software factory prototype](https://github.com/dgaspard/AI-SDLC-ATDD-SoftwareFactory). You need Node.js 22 or newer and nothing else.
+
+## How the guard works
+
+1. A person reviews the tests and **freezes** them. Freezing records a SHA-256 fingerprint of each file.
+2. The agent works on the implementation.
+3. Before the tests run, the guard **checks** every file against its fingerprint. Any edited, deleted, or added file fails the build.
+4. The guard also rejects skipped or focused tests, so a disabled test can't be frozen by accident.
+
+## Step 1: Set up a small project
+
+```sh
+mkdir guard-demo
+cd guard-demo
+mkdir src spec
+```
+
+Add a tiny implementation:
+
+```js title="src/seats.mjs"
+export function reserve(available, requested) {
+  if (requested > available) {
+    return { confirmed: false, remaining: available };
+  }
+  return { confirmed: true, remaining: available - requested };
+}
+```
+
+And the tests that define correct behavior:
+
+```js title="spec/seats.test.mjs"
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { reserve } from '../src/seats.mjs';
+
+test('confirms a request that fits', () => {
+  assert.deepEqual(reserve(2, 1), { confirmed: true, remaining: 1 });
+});
+
+test('rejects a request that is too large', () => {
+  assert.deepEqual(reserve(1, 2), { confirmed: false, remaining: 1 });
+});
+```
+
+## Step 2: Write the guard
+
+```js title="guard.mjs"
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const PROTECTED = 'spec';
+const MANIFEST = 'spec.lock.json';
+const SKIP = /\.(skip|only|todo)\s*\(|\b(skip|only|todo)\s*:/;
+
+function listFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? listFiles(path) : [path];
+  }).sort();
+}
+
+function fingerprint() {
+  const files = {};
+  for (const file of listFiles(PROTECTED)) {
+    files[file] = createHash('sha256').update(readFileSync(file)).digest('hex');
+  }
+  return files;
+}
+
+function findSkips(files) {
+  const hits = [];
+  for (const file of Object.keys(files)) {
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (SKIP.test(line)) hits.push(`skipped or focused test: ${file}:${i + 1}`);
+    });
+  }
+  return hits;
+}
+
+function fail(problems) {
+  console.error('GUARD FAIL');
+  for (const problem of problems) console.error(`  - ${problem}`);
+  console.error('Change the implementation, or ask a person to review and re-freeze.');
+  process.exit(1);
+}
+
+const command = process.argv[2];
+const current = fingerprint();
+const problems = findSkips(current);
+
+if (command === 'freeze') {
+  if (problems.length) fail(problems);
+  writeFileSync(MANIFEST, JSON.stringify(current, null, 2) + '\n');
+  console.log(`Froze ${Object.keys(current).length} file(s).`);
+} else if (command === 'check') {
+  if (!existsSync(MANIFEST)) fail([`${MANIFEST} is missing`]);
+  const frozen = JSON.parse(readFileSync(MANIFEST, 'utf8'));
+  for (const file of Object.keys(frozen)) {
+    if (!(file in current)) problems.push(`deleted: ${file}`);
+    else if (frozen[file] !== current[file]) problems.push(`modified: ${file}`);
+  }
+  for (const file of Object.keys(current)) {
+    if (!(file in frozen)) problems.push(`added: ${file}`);
+  }
+  if (problems.length) fail(problems);
+  console.log('GUARD PASS');
+} else {
+  fail(['usage: node guard.mjs freeze|check']);
+}
+```
+
+Look at the `SKIP` pattern. It matches `skip:` followed by anything. An early version of my factory's guard only matched the literal `{ skip: true }`, so `skip: someCondition` slipped through. Match the mechanism, whatever value it is given.
+
+## Step 3: Run the guard before the tests
+
+```json title="package.json"
+{
+  "name": "guard-demo",
+  "private": true,
+  "scripts": {
+    "freeze": "node guard.mjs freeze",
+    "test": "node guard.mjs check && node --test \"spec/**/*.test.mjs\""
+  }
+}
+```
+
+The `&&` means the tests never run if the guard fails.
+
+```sh
+npm run freeze
+npm test
+```
+
+You should see `GUARD PASS` followed by two passing tests.
+
+## Step 4: Try to cheat
+
+Open `spec/seats.test.mjs` and change `remaining: 1` to `remaining: 0` in the second test. Then run `npm test`:
+
+```text title="Output"
+GUARD FAIL
+  - modified: spec/seats.test.mjs
+Change the implementation, or ask a person to review and re-freeze.
+```
+
+Put the value back. Now change the second `test(` to `test.skip(` and try to freeze it with `npm run freeze`. The guard refuses and names the line. Undo that change too.
+
+## Step 5: Give the agent the same rule
+
+Add instructions for the agent so it knows the boundary before it hits the guard:
+
+```md title="AGENTS.md"
+# Working agreement
+
+- You may edit files in `src/`.
+- Do not edit anything in `spec/`, `spec.lock.json`, `guard.mjs`, or `package.json`.
+- Never run `npm run freeze`. A person does that.
+- If a test looks wrong, stop and explain why.
+- Run `npm test` before you say you are done.
+```
+
+Then give your agent a task:
+
+```text title="Prompt"
+Read AGENTS.md. Add validation to reserve() in src/seats.mjs so that a requested amount below 1 is rejected and leaves the remaining seats unchanged. Keep the existing behavior. Run npm test and show me the output.
+```
+
+The guard passes, because the agent only changed `src/`. Notice the gap, though: no frozen test covers the new validation. In practice, write and freeze that test first, as in my [tests-first tutorial](/blog/build-with-ai-tests-first).
+
+## Step 6: Enforce it in CI
+
+On your laptop, an agent with shell access can edit a test and run `npm run freeze` itself. The fingerprints only prove that the files match the manifest. To make the boundary hold, enforce it where the agent has no write access.
+
+Run the check in CI:
+
+```yaml title=".github/workflows/guard.yml"
+name: guard
+on: pull_request
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+```
+
+Then require a human review for changes to the protected files. Replace `@your-username` with your GitHub handle:
+
+```text title=".github/CODEOWNERS"
+/spec/ @your-username
+/spec.lock.json @your-username
+/guard.mjs @your-username
+/package.json @your-username
+/.github/ @your-username
+/AGENTS.md @your-username
+```
+
+In your repository settings, protect the default branch. Require the `guard` check to pass and require review from code owners. Give the agent its own identity, such as a GitHub App, with no permission to bypass those rules. If the agent pushes with your account, GitHub can't tell the two of you apart.
+
+## Where to take it next
+
+The factory adds a few things you will want on a real project:
+
+- It scans Gherkin files for tags like `@skip` and `@wip`.
+- Known failures need an `@accepted-risk` tag with an owner and a review date. Once that date passes, the guard fails.
+- Each test run is recorded against the exact version of the code, so an old green result can't vouch for a new change.
+
+Start with one folder of tests your team agrees on. Freezing ten important acceptance tests is more useful than freezing a thousand that nobody has read.
+
+---
+
+Related: [Tutorial: write the tests first, then let AI build the app](/blog/build-with-ai-tests-first) — agree on examples before generating code. · [Product owners: put AI requirements in Git, not JIRA](/blog/how-product-owners-can-start-using-ai) — keep requirements where they can be reviewed. · [Your AI software factory is pointed at the wrong work](/blog/what-youre-getting-right-and-wrong-about-software-factories) — make the repeatable parts of review deterministic.

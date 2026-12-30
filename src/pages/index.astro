@@ -9,6 +9,6 @@ const allPosts = await getCollection("blog");
 const blogPosts = toBlogPostPreviews(allPosts);
 ---
 
-<Layout title="Hands-on Technical Program Leadership">
+<Layout title="Helping Engineering Teams Adopt AI">
   <HomePage client:only="react" blogPosts={blogPosts} />
 </Layout>

@@ -28,30 +28,41 @@ export default function TalksSection() {
           </div>
         </div>
 
-        <ul className="flex flex-col gap-3 max-w-[800px] mx-auto w-full list-none p-0 m-0">
-          {DATA.talks.map((talk, id) => (
-            <BlurFade key={talk.href} delay={BLUR_FADE_DELAY * 12 + id * 0.05}>
-              <li>
-                <a
-                  href={talk.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-start gap-x-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
-                  <span className="mt-[7px] size-1.5 rounded-full bg-foreground/70 shrink-0" aria-hidden />
-                  <span className="tracking-tight text-lg font-medium text-pretty">
-                    <span className="group-hover:text-foreground transition-colors">
-                      {talk.title}
-                      <ArrowUpRight
-                        className="ml-1 inline-block size-3.5 text-muted-foreground opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
-                        aria-hidden
-                      />
-                    </span>
-                  </span>
-                </a>
+        <ul className="flex flex-col gap-6 max-w-[800px] mx-auto w-full list-none p-0 m-0">
+          {DATA.talks.map((talk, id) => {
+            const details = [talk.venue, talk.date, talk.audience].filter(Boolean).join(" · ");
+            const links = [
+              { href: talk.href as string, label: talk.linkLabel as string, external: true },
+              { href: talk.video as string, label: "Video", external: true },
+              { href: talk.tutorial as string, label: "Tutorial", external: false },
+            ].filter((link) => link.href);
+            return (
+              <li key={talk.href}>
+                <BlurFade delay={BLUR_FADE_DELAY * 12 + id * 0.05} className="flex flex-col gap-y-1.5">
+                  <h3 className="tracking-tight text-lg font-medium text-pretty">{talk.title}</h3>
+                  {details ? <p className="text-xs text-muted-foreground">{details}</p> : null}
+                  {talk.takeaway ? (
+                    <p className="text-sm text-muted-foreground text-pretty">{talk.takeaway}</p>
+                  ) : null}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {links.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
+                        aria-label={`${link.label}: ${talk.title}`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        {link.label}
+                        <ArrowUpRight className="size-3" aria-hidden />
+                      </a>
+                    ))}
+                  </div>
+                </BlurFade>
               </li>
-            </BlurFade>
-          ))}
+            );
+          })}
         </ul>
       </div>
     </section>

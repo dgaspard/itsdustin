@@ -145,6 +145,32 @@
     @apply m-0! mx-1! border rounded-md! px-1.5 py-0.5 bg-muted/60 dark:bg-muted/40 text-[13px]! font-mono text-foreground/90!;
   }
 
+  .prose figure[data-rehype-pretty-code-figure] {
+    @apply my-6;
+  }
+
+  .prose figure[data-rehype-pretty-code-figure] > [data-code-block] {
+    @apply my-0;
+  }
+
+  .prose figcaption[data-rehype-pretty-code-title] {
+    @apply m-0! rounded-t-xl border border-b-0 border-border bg-muted/50 px-4 py-2 text-xs font-medium text-foreground;
+  }
+
+  .prose figcaption[data-rehype-pretty-code-title] + [data-code-block] {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+
+  .prose pre code {
+    @apply m-0! border-0! rounded-none! p-0! bg-transparent!;
+  }
+
+  .prose pre[data-language="text"] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   .prose code::before,
   .prose code::after {
     @apply content-none!;

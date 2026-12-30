@@ -21,19 +21,19 @@ The factory should automate the platform engineer, not the product owner.
 
 ![SOFTWARE FACTORY. tech-kawaii comic of a wrong factory turning a JIRA ticket into a pull request, versus a right factory that takes input through DR, data, logging, uptime, security, cost, and contract gates to produce a compliant system](/assets/software-factory-platform-not-pr.png)
 
-It's a scary truth that most developers don't know what operations, database administrators, cloud engineers, security, and compliance want. You can't automate what you don't know.
+In a lot of organizations, the expectations of operations, database administrators, cloud engineers, security, and compliance live in separate teams and separate documents. Developers often meet those expectations late, at a release gate. You can't automate what you haven't written down.
 
 Software factories should automate the non-functional requirements, not the JIRA ticket or the PR.
 
-## Code review proves the point
+## Code review shows the gap
 
-The PR process proves my point: developers don't know what operations are looking for.
+The pull request process shows the gap. We ask one reviewer to check that a change is ready for production, often without a shared list of what production needs.
 
-In 20 years of work, every place I've worked has said that code review is important. At no point has anyone ever pointed back to a code review saving us from an issue.
+In more than 20 years of work, every place I've worked has said that code review is important. I can't recall anyone pointing back to a specific review that saved us from an issue. When a team doesn't record what reviews catch, it's hard to know whether the process is working.
 
-Code reviews are very subjective, based on who's reviewing. Their biases come from the problems they've seen in the past. It's been my experience that they're never applied evenly. The senior person on the team, the one with the most trust, never gets scrutinized, while the person people trust the least can get personally attacked during a code review.
+Manual review also varies with who's reviewing. Each reviewer brings the problems they've seen before, so the same change can get very different scrutiny. In my experience, changes from the most trusted people get a lighter look, and changes from people with less trust get a much harder one.
 
-It's time to make the code review more deterministic.
+It's time to make the repeatable parts of code review deterministic, and save reviewers' attention for the judgment calls.
 
 ## Make review about the system, not the reviewer
 

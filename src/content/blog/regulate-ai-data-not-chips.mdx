@@ -1,0 +1,83 @@
+---
+title: "Regulate AI data, not AI chips"
+publishedAt: "2026-12-30"
+updatedAt: "2026-12-30"
+author: "Dustin Gaspard"
+summary: "Treat foundation models as infrastructure, protect the data that flows through them, and hold the companies that deploy AI agents responsible for what those agents do."
+image: "/assets/og/regulate-ai-data-not-chips.png"
+---
+
+A lot of the conversation about regulating AI is about chips. Who can buy them, where they can be shipped, and how much computing power went into training a model.
+
+I think we need to move the focus from chips to data.
+
+![REGULATE AI DATA, NOT CHIPS. Comic of cute robots showing a model provider as protected infrastructure, an agent company accountable for its agents, and customers in control of their data](/assets/regulate-ai-data-not-chips.png)
+
+## Why data
+
+Chips decide how fast a model can be built and run. Data decides who gets hurt and who gets an unfair advantage.
+
+When a company sends its contracts, customer records, or source code to a model, the risk it worries about is where that information goes next. When a person shares medical or financial details with an AI assistant, the same question applies. A limit on computing power answers neither one.
+
+Data rules also age better. Chips get faster and models get more efficient, so a threshold written around today's hardware goes stale. The expectation that your information stays where you put it doesn't change with the next hardware release.
+
+Here is the framework I would build around that.
+
+## 1. Structural separation
+
+Foundation model providers should operate as AI infrastructure. Their job is to develop and improve models, protect customer data, and provide access through an API. They should stay out of the downstream application markets their customers compete in.
+
+Think about the position an application company is in today. It pays a model provider, builds its product on that provider, and sends its usage through that provider. The same provider can launch a competing product tomorrow, with a view into the market that no other competitor has.
+
+Separating the two layers removes that conflict. It also makes the rest of this framework possible, because it draws a clear line between the company that supplies the model and the company that decides what to do with it.
+
+## 2. Data sovereignty
+
+Personal and organizational information cannot be sold, licensed, or shared outside the organization that collected it without explicit, informed consent.
+
+Model providers can retain data and use it internally to improve their models. That is a deliberate trade. Models get better from use, and I want them to keep getting better.
+
+Structural separation is what makes that trade acceptable. If the provider can't turn around and compete with its customers, using their data to improve the underlying model benefits everyone building on it. Without separation, the same permission lets a supplier learn from its customers and then take their business.
+
+## 3. Freedom to innovate
+
+Let AI models advance as fast as innovation allows. Regulation should protect people and markets without slowing model development or adoption.
+
+That means putting rules on conduct: how data is handled, which markets a provider can enter, and who answers for harm. I would avoid approval gates on training runs or capability caps. Those slow down the careful companies most and are hard to keep current.
+
+## 4. Agent accountability
+
+Companies that create and deploy AI agents are responsible for what those agents do.
+
+We already reason this way elsewhere. A software publisher answers for a malicious script it ships. An owner answers when their dog bites someone. In both cases, the party in control carries the responsibility.
+
+The application company defines the agent's behavior, sets its permissions, and connects it to tools and data. Those choices determine what the agent can do and how much damage it can cause. An agent's autonomy is not a defense.
+
+## Limited liability that works like Section 230
+
+The other side of agent accountability is limited liability for model companies. I think it should work like [Section 230 of the Communications Decency Act](https://www.law.cornell.edu/uscode/text/47/230).
+
+Section 230 says that an online service is generally not treated as the publisher of content someone else provides. The person who wrote the post is still responsible for it. The law also lets services moderate content in good faith without losing that protection. That arrangement gave the web room to grow while leaving the author of harmful content on the hook.
+
+I want the same shape for AI:
+
+- **The deployer answers for the use.** The company that puts an agent in front of customers is responsible for its actions, the way the author of a post is.
+- **The infrastructure provider is shielded for downstream use.** A model provider that supplies general-purpose capability through an API is not liable for every application built on it.
+- **Safety work stays protected.** A provider that filters abuse or improves safeguards should not take on new liability for trying.
+
+Critics will say a model generates new output, which is different from hosting a post. That is a fair objection, and it is why this protection has to be written into law and earned. Under my framework it is conditional. A provider gets it by staying in the infrastructure role and following the data rules. A provider that competes downstream or misuses customer data loses it. And like Section 230, which has exceptions such as federal criminal law, the protection can have clear limits.
+
+## The regulatory bargain
+
+| | Model providers | Application companies |
+| --- | --- | --- |
+| They get | Conditional liability protection | Freedom to innovate |
+| They owe | Separation and data protection | Responsibility for their agents |
+
+Each side gets something it values and takes on the duty it is best placed to carry. Consumers and businesses get stronger privacy, more competition, and a clear answer to who is responsible when an agent causes harm.
+
+In [AI will not take all of our jobs](/blog/ai-will-not-take-all-of-our-jobs), I wrote that someone still has to own the work. This is how I would write that into policy. Protect the data, keep the infrastructure neutral, let builders build, and make sure every agent has an owner.
+
+---
+
+Related: [AI will not take all of our jobs](/blog/ai-will-not-take-all-of-our-jobs) — why someone still has to own the work. · [Your AI software factory is pointed at the wrong work](/blog/what-youre-getting-right-and-wrong-about-software-factories) — building controls into how software ships. · [When coding gets cheap, the team has to change](/blog/how-ai-changes-a-development-team) — owning what ships matters more.

@@ -1,0 +1,231 @@
+---
+title: "Tutorial: write the tests first, then let AI build the app"
+publishedAt: "2026-12-30"
+updatedAt: "2026-12-30"
+author: "Dustin Gaspard"
+summary: "A hands-on walkthrough of my Black Tech NOLA workshop. Agree on Cucumber scenarios, watch them fail, and have an AI assistant write the code that passes them."
+image: "/assets/og/build-with-ai-tests-first.png"
+---
+
+Vibe coding gets you a working app fast. Keeping that app working after the fifth or tenth change is harder. This tutorial shows the habit I teach for that: agree on concrete examples, turn them into tests, and only then ask AI for code.
+
+![WRITE THE TESTS FIRST. Comic of cute robots showing a person approving an example, a test failing, and a robot writing code that passes](/assets/build-with-ai-tests-first.png)
+
+This is the exercise from my Black Tech NOLA workshop, "Using Tests to Maintain and Grow Your Vibe-Coded App." You will build the rules for a small event-seat reservation app. Plan on 30 to 60 minutes.
+
+## What you need
+
+- [Node.js 24](https://nodejs.org/en/download) and Git
+- Any AI coding assistant that can edit files and run commands
+- The [workshop repository](https://github.com/dgaspard/Black-Tech-NOLA-Vibecoding-Test-Driven-Development)
+
+The assistant is optional. The repository includes a reference answer, so you can follow along without one. Everything runs on your machine.
+
+## Step 1: Start from an unfinished app
+
+Clone the repository and load the starting point:
+
+```sh
+git clone https://github.com/dgaspard/Black-Tech-NOLA-Vibecoding-Test-Driven-Development.git
+cd Black-Tech-NOLA-Vibecoding-Test-Driven-Development
+npm ci
+npm run checkpoint -- starter
+npm run test:harness
+```
+
+Don't skip the checkpoint. A fresh clone already contains a finished app with 24 passing scenarios. The `starter` checkpoint swaps in a version where the web page and server work and the business rules are missing. It saves the replaced files in `.backups/`.
+
+The harness check should pass. It only proves that the page loads and the seat count can be read. Here is what the reservation logic looks like right now:
+
+```js title="src/reservations.js (excerpt)"
+export class Reservation {
+  constructor(availability) { this.availability = availability; }
+  reserve(name, quantity) { throw new Error('Not implemented: Reservation.reserve'); }
+}
+```
+
+## Step 2: Decide what "working" means
+
+Before anyone writes code, settle the questions a one-line requirement leaves open. The big one here: if one seat is left and someone asks for two, do they get one seat or none?
+
+Ask your assistant to help find questions like that:
+
+```text title="Prompt: discover"
+Act as a product discovery partner. We are building a limited-availability event-seat reservation app. Keep one actor type, one resource and one action. Ask about ambiguous behavior, including whether an oversized request is rejected entirely. Draft three concrete Given/When/Then examples, including success and rejection. Separate decisions from suggestions. Do not write code. Stop for our review.
+```
+
+"Do not write code" and "Stop for our review" matter most. They keep the decision with you.
+
+Write your answers in `docs/decisions.md`. To follow this walkthrough, use the sample rules:
+
+- Two seats available, Jordan asks for one. Confirm it and leave one.
+- One seat available, Jordan asks for two. Reject the whole request and leave one.
+- Two seats available, Jordan asks for two. Confirm both and leave zero.
+- One seat available. Jordan takes it, then Casey asks for one. Casey is rejected and zero remain.
+
+Every rejection says what must stay the same. That detail catches a lot of bugs.
+
+## Step 3: Split the responsibilities
+
+The app has two parts. `Availability` owns the seat count. `Reservation` decides whether a person's request is confirmed. Both are described in `docs/interface.md`.
+
+```text title="Prompt: responsibilities"
+Read docs/decisions.md and docs/interface.md. Using only the approved examples, identify at most two responsibilities and explain what each owns in everyday language. Keep them in one local application. Explain any conflict with the prepared interface. Do not build yet. Stop for review.
+```
+
+## Step 4: Turn the examples into failing tests
+
+Cucumber runs plain-language examples written in Gherkin. Here is one of the sample scenarios:
+
+```gherkin title="features/reservations.feature (excerpt)"
+Scenario: Reject the entire request when there are too few seats
+  Given the event starts with 1 available seat
+  When Jordan reserves 2 seats
+  Then Jordan receives an insufficient availability rejection
+  And the event has 1 available seat
+```
+
+Each line maps to a small JavaScript function in `features/steps/reservations.steps.js`. This one checks the real seat count:
+
+```js title="features/steps/reservations.steps.js (excerpt)"
+Then('the event has {int} available seat(s)', function (expected) {
+  assert.equal(this.availability.available(), expected);
+});
+```
+
+Load the five sample scenarios and run them:
+
+```sh
+npm run checkpoint -- services
+npm run test:services
+```
+
+You should see **5 scenarios (5 failed)** with errors like `Not implemented: Reservation.reserve`. That is the result you want. A test that fails before the code exists proves the test is actually checking something.
+
+If you see **undefined** steps, fix those first. Undefined means Cucumber couldn't match a line to any code, so nothing was tested.
+
+To have your assistant write the scenarios from your own decisions, use this prompt and skip the checkpoint:
+
+```text title="Prompt: service checks"
+Read docs/decisions.md, docs/interface.md and the prepared Cucumber steps. Create @service feature files for the approved examples, checking Availability and Reservation. Reuse the executable steps where they match; add real step definitions only when necessary. Assertions must observe the actual app objects and state. Do not modify src/reservations.js or implement replacement behavior in test code. Run npm run test:services. Fix setup errors, then show the business failures. Do not skip or mark scenarios pending. Stop so we can inspect the assertions and expected outcomes.
+```
+
+## Step 5: Add one end-to-end journey
+
+The first five scenarios call the classes directly. Add one that goes through the same HTTP API the web page uses:
+
+```gherkin title="features/journey.feature"
+@workflow
+Feature: Reserve the last seat through the application
+  Scenario: Jordan gets the last seat and Casey is rejected
+    Given the local app starts with 1 available seat
+    When Jordan requests 1 seat through the app
+    Then the app confirms Jordan
+    And the app shows 0 available seats
+    When Casey requests 1 seat through the app
+    Then the app rejects Casey because no seats remain
+    And the app shows 0 available seats
+```
+
+```sh
+npm run checkpoint -- workflow
+npm run test:workflow
+```
+
+Expect one failure. Both people hit the same running app, and the last line confirms that Casey's rejected request changed nothing.
+
+## Step 6: Review the tests, then let AI build
+
+Read every scenario once more. Then hand over the implementation:
+
+```text title="Prompt: implement"
+The room has approved the current feature files and assertions. Implement the smallest behavior in src/reservations.js that satisfies them and docs/interface.md. Keep the prepared local UI and HTTP server. Preserve feature files and assertions exactly. Do not skip, delete, weaken or hard-code a check. Do not read or copy checkpoints/complete. Explain any ambiguity instead of guessing. Run npm test and npm run test:harness. Show what changed and the actual results. Then tell me how to demonstrate success and rejection in the browser. Stop if a change to an expected outcome is needed.
+```
+
+If you are working without an assistant, load the reference answer:
+
+```sh
+npm run checkpoint -- complete
+npm test
+```
+
+## What broke
+
+You expect six passing scenarios. If you follow along with the version of the repository I used for this post, you get five passing and one failing:
+
+```text title="Output"
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+4 !== 1
+```
+
+The failing scenario was in the sample tests themselves:
+
+```gherkin title="features/reservations.feature (broken)"
+Scenario: Jordan reserves a seat
+  Given the event starts with 5 available seats
+  When Jordan reserves 1 seat
+  Then Jordan has a confirmed reservation
+  And the event has 1 available seat
+```
+
+Five seats minus one is four. The agreed rule in `docs/interface.md` starts with two seats, and the code was right. Change the first line to `Given the event starts with 2 available seats` and run `npm test` again. All six should pass.
+
+This is why step 6 starts with a review. While everything fails with `Not implemented`, a wrong expectation hides among the expected failures. It is also why the prompt tells the assistant to stop when an expected outcome needs to change. An assistant told only to "make the tests pass" has two easy exits: rewrite the test, or write strange code that satisfies it. You want neither without a person looking.
+
+The same thing happened earlier in this project. When the scenarios were expanded, one of them described partial fulfillment and contradicted the all-or-nothing rule. Concrete examples expose that kind of disagreement. A sentence like "handle limited seats" hides it.
+
+## Step 7: Try it in the browser
+
+```sh
+CAPACITY=2 npm start
+```
+
+On Windows PowerShell, run `$env:CAPACITY=2; npm start`. Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Reserve one seat as Jordan and you should see one left. Then ask for two as Casey. The app should reject the request and still show one seat.
+
+## Step 8: Add a new rule the same way
+
+Now grow the app. The new rule: **one reservation can request at most two seats.** Start with five seats so this failure can't be confused with running out of seats.
+
+```gherkin title="features/limit.feature"
+@service
+Feature: Reservation limit
+  Scenario: Reject a request over the two-seat limit
+    Given the event starts with 5 available seats
+    When Jordan reserves 3 seats
+    Then Jordan receives a limit exceeded rejection
+    And the event has 5 available seats
+```
+
+```js title="features/steps/limit.steps.js"
+import assert from 'node:assert/strict';
+import { Then } from '@cucumber/cucumber';
+
+Then('{word} receives a limit exceeded rejection', function (name) {
+  assert.equal(this.results[name].status, 'rejected');
+  assert.equal(this.results[name].reason, 'limit_exceeded');
+});
+```
+
+Run `npm test` and confirm the new scenario fails. Then add the rule to `reserve()`, before the call to `take()`:
+
+```js title="src/reservations.js (inside reserve)"
+if (quantity > 2) {
+  return { status: 'rejected', reason: 'limit_exceeded', message: 'You can reserve at most 2 seats.' };
+}
+```
+
+Run the full suite again. All seven scenarios should pass, which tells you the new rule didn't break the old ones.
+
+## If something goes wrong
+
+- **The assistant edited a test to get a pass.** Restore the approved scenario and repeat the implementation prompt. My [spec guard tutorial](/blog/keep-ai-agents-out-of-your-tests) shows how to catch this automatically.
+- **The assistant added services or cloud resources.** Remind it that this is one local app.
+- **The browser shows old behavior.** Restart the server. Seats live in memory, and reloading the page doesn't reset them.
+- **Port 3000 is in use.** Run `PORT=3001 npm start`.
+
+To try this on your own project, start small. Write one success example and one rejection example, and say what must stay unchanged after the rejection.
+
+---
+
+Related: [Product owners: put AI requirements in Git, not JIRA](/blog/how-product-owners-can-start-using-ai) — why feature files make lasting context for AI. · [Tutorial: stop AI agents from editing your tests](/blog/keep-ai-agents-out-of-your-tests) — enforce the boundary with a guard. · [Your AI software factory is pointed at the wrong work](/blog/what-youre-getting-right-and-wrong-about-software-factories) — where automated checks pay off most.
