@@ -60,10 +60,21 @@ jobs:
       actions: read
     env:
       COMMIT: ${{ needs.build.outputs.commit }}
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_STATIC_WEB_APP: ${{ vars.AZURE_STATIC_WEB_APP }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      # Always deploy with the current pipeline, even when rolling back to an older commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pipeline
+          sparse-checkout: .github
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -88,7 +99,7 @@ jobs:
 
       - name: Deploy to staging
         id: staging
-        uses: ./.github/actions/deploy
+        uses: ./pipeline/.github/actions/deploy
         with:
           path: release
           environment: staging
@@ -97,7 +108,7 @@ jobs:
 
       - name: Deploy to production
         id: production
-        uses: ./.github/actions/deploy
+        uses: ./pipeline/.github/actions/deploy
         with:
           path: release
           environment: production
@@ -114,7 +125,7 @@ jobs:
 
       - name: Roll back to the last good build
         if: failure() && steps.verify.outcome == 'failure' && steps.previous.outputs.available == 'true'
-        uses: ./.github/actions/deploy
+        uses: ./pipeline/.github/actions/deploy
         with:
           path: previous
           environment: production

@@ -1,5 +1,5 @@
 name: Deploy a build
-description: Deploy a prebuilt site and API to one Static Web Apps environment.
+description: Deploy a prebuilt site and API to one Static Web Apps environment. Expects AZURE_* job environment variables.
 inputs:
   path:
     description: Folder containing site/ and api/
@@ -16,16 +16,16 @@ runs:
   steps:
     - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
       with:
-        client-id: ${{ vars.AZURE_CLIENT_ID }}
-        tenant-id: ${{ vars.AZURE_TENANT_ID }}
-        subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        client-id: ${{ env.AZURE_CLIENT_ID }}
+        tenant-id: ${{ env.AZURE_TENANT_ID }}
+        subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
         allow-no-subscriptions: true
     - id: token
       shell: bash
       env:
-        GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
-        APP: ${{ vars.AZURE_STATIC_WEB_APP }}
-        SUB: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+        GROUP: ${{ env.AZURE_RESOURCE_GROUP }}
+        APP: ${{ env.AZURE_STATIC_WEB_APP }}
+        SUB: ${{ env.AZURE_SUBSCRIPTION_ID }}
       run: |
         token=$(az rest --method post --url "https://management.azure.com/subscriptions/$SUB/resourceGroups/$GROUP/providers/Microsoft.Web/staticSites/$APP/listSecrets?api-version=2023-12-01" --query properties.apiKey -o tsv)
         echo "::add-mask::$token"
