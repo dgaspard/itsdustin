@@ -33,7 +33,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
         <Copy data-icon="copy" className="size-4" />
         <Check data-icon="check" className="size-4 hidden" />
       </Button>
-      <pre {...props} className={cn("p-4 pr-14 m-0! overflow-x-auto text-sm", props.className)}>
+      <pre {...props} className={cn("p-4 pr-16 m-0! overflow-x-auto text-sm", props.className)}>
         {children}
       </pre>
     </div>

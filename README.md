@@ -9,7 +9,7 @@
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)](https://ui.shadcn.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[**Live Demo**](https://astro-portfolio-template.stackrater.io) · [Report Bug](https://github.com/webrating/starfolio/issues) · [Request Feature](https://github.com/webrating/starfolio/issues)
+[**Live site**](https://red-meadow-0ec069810.8.azurestaticapps.net) · [**Architecture diagrams**](ARCHITECTURE.md) · [Report Bug](https://github.com/webrating/starfolio/issues) · [Request Feature](https://github.com/webrating/starfolio/issues)
 
 ![Starfolio preview](./public/starfolio-preview.png)
 
@@ -148,10 +148,15 @@ title: "Your Post Title"
 publishedAt: "2025-01-01"
 summary: "One-line description shown in the post list."
 image: "https://..."   # optional cover image
+series: "ai-security"  # optional, lists the post at /ai-security
+seriesOrder: 1         # optional position within the series
 ---
 
 Your content here. Full MDX - components, code blocks, everything.
 ```
+
+Blog posts pick up glossary terms from `src/data/glossary.ts`. Matching words, and matching inline code such as `Map`, keep their normal look and show a definition on hover. Add a term there once and every post uses it.
+
 
 ## Changing fonts
 
@@ -180,6 +185,10 @@ You need both a sans and a mono font. The mono font (`--font-mono`) is used for 
 | `pnpm dev` | Start dev server at `localhost:4321` |
 | `pnpm build` | Build for production |
 | `pnpm preview` | Preview production build locally |
+
+## Architecture
+
+[ARCHITECTURE.md](ARCHITECTURE.md) has diagrams for the [solution architecture](ARCHITECTURE.md#solution-architecture), [comment moderation](ARCHITECTURE.md#comment-moderation-flow), [Azure infrastructure](ARCHITECTURE.md#infrastructure), [delivery pipeline](ARCHITECTURE.md#delivery-pipeline), and [local development](ARCHITECTURE.md#local-development).
 
 ## Deployment
 

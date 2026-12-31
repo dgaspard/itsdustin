@@ -7,6 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkGfm from 'remark-gfm';
 import rehypePrettyCode from 'rehype-pretty-code';
 import { remarkCodeMeta } from './src/lib/remark-code-meta.ts';
+import { rehypeGlossary } from './src/lib/rehype-glossary.ts';
 import { CONFIG } from './src/data/config.ts';
 import { liveCopyIntegration, liveCopyPlugin } from './plugins/live-copy.mjs';
 import { fileURLToPath } from 'node:url';
@@ -47,7 +48,7 @@ export default defineConfig({
     react(),
     mdx({
       remarkPlugins: [remarkGfm, remarkCodeMeta],
-      rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+      rehypePlugins: [[rehypePrettyCode, prettyCodeOptions], rehypeGlossary],
       syntaxHighlight: false,
     }),
     sitemap({ filter: (page) => !/\/comments\/?$/.test(page) }),
@@ -57,6 +58,6 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     remarkPlugins: [remarkGfm, remarkCodeMeta],
-    rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+    rehypePlugins: [[rehypePrettyCode, prettyCodeOptions], rehypeGlossary],
   },
 });

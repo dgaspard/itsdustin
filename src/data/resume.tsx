@@ -12,6 +12,7 @@ import {
   Palette,
   RefreshCw,
   Repeat,
+  ShieldCheck,
   Target,
   Users,
 } from "lucide-react";
@@ -30,6 +31,13 @@ export const DATA = {
   ogImage: "/assets/CartoonDustin.png",
   sections: {
     about: { order: 1, enabled: true, heading: "About" },
+    aiSecurity: {
+      order: 2, // Ties with blog and is listed first, so it renders just above it.
+      enabled: true,
+      label: "Series",
+      heading: "AI Security",
+      text: "Hands-on guides to securing LLM applications and agents, with working code and the controls that hold up in production.",
+    },
     blog: {
       order: 2,
       enabled: true,
@@ -172,6 +180,7 @@ export const DATA = {
   navbar: [
     { href: "/", icon: House, label: "Home" },
     { href: "/blog", icon: Library, label: "Blog" },
+    { href: "/ai-security", icon: ShieldCheck, label: "AI Security" },
   ],
   contact: {
     email: "dustin.gaspard@excella.com",

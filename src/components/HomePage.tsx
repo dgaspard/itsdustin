@@ -7,6 +7,7 @@ import Markdown from "react-markdown";
 import BlogSection, {
   type BlogPostPreview,
 } from "@/components/section/blog-section";
+import AiSecuritySection from "@/components/section/ai-security-section";
 import ContactSection from "@/components/section/contact-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import PhotosSection from "@/components/section/photos-section";
@@ -84,6 +85,11 @@ export default function HomePage({ blogPosts = [] }: HomePageProps) {
           </div>
         </div>
       </section>
+    ),
+    aiSecurity: (
+      <BlurFade delay={BLUR_FADE_DELAY * 6}>
+        <AiSecuritySection posts={posts} />
+      </BlurFade>
     ),
     blog: (
       <BlurFade delay={BLUR_FADE_DELAY * 8}>

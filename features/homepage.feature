@@ -7,16 +7,17 @@ Feature: Homepage renders
     When I open the homepage
     Then the page loads successfully
     And the following sections are visible with content:
-      | hero       |
-      | about      |
-      | blog       |
-      | talks      |
-      | hackathons |
-      | projects   |
-      | work       |
-      | skills     |
-      | education  |
-      | contact    |
+      | hero        |
+      | about       |
+      | ai-security |
+      | blog        |
+      | talks       |
+      | hackathons  |
+      | projects    |
+      | work        |
+      | skills      |
+      | education   |
+      | contact     |
     And the navigation bar is visible
     And the page fits the screen width
     And no script errors occurred

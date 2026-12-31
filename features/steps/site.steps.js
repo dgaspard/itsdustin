@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { Given, Then, When } from "@cucumber/cucumber";
 import { NAVBAR, POST_BODY, POST_LINK, VIEWPORTS, normalizePath, postPaths } from "../support/world.js";
 import { isShown } from "../support/visible.js";
@@ -139,4 +140,21 @@ Then("I see the not-found page with a way home", async function () {
   assert.equal(this.status, 404);
   assert.ok(await isShown(this.page.locator("h2")), "Not-found heading is not visible");
   assert.ok(await isShown(this.page.locator('body > div a[href="/"]')), "No link home on the not-found page");
+});
+
+When("I open the AI Security series from the navigation bar", async function () {
+  await this.page.locator(`${NAVBAR}[href="/ai-security"]`).click();
+  await this.page.waitForURL(/\/ai-security\/?$/);
+});
+
+Then("the series lists every post that belongs to it", async function () {
+  const expected = postPaths.filter((path) => {
+    const file = new URL(`../../src/content${path}.mdx`, import.meta.url);
+    const frontmatter = readFileSync(file, "utf8").split(/^---$/m)[1] ?? "";
+    return /^series:\s*["']?ai-security["']?\s*$/m.test(frontmatter);
+  });
+  const links = this.page.locator('#ai-security a[href^="/blog/"]');
+  assert.ok(await isShown(links), "No series posts visible");
+  const listed = await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")));
+  assert.deepEqual(listed.map(normalizePath).sort(), expected);
 });

@@ -167,13 +167,46 @@
   }
 
   .prose pre[data-language="text"] {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .prose [data-code-block] {
+    scroll-margin-bottom: 6rem;
   }
 
   .prose code::before,
   .prose code::after {
     @apply content-none!;
+  }
+
+  /* Glossary terms: a definition appears on hover or keyboard focus. */
+  .prose .glossary-term {
+    @apply relative cursor-help rounded-sm;
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in oklab, currentColor 60%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .prose .glossary-term:has(> code),
+  .prose pre .glossary-term {
+    text-decoration: none;
+  }
+
+  .prose .glossary-definition {
+    @apply pointer-events-none invisible absolute bottom-full left-0 z-40 mb-2 w-max rounded-md bg-primary px-3 py-1.5 text-left font-sans text-xs font-normal not-italic leading-snug text-primary-foreground no-underline opacity-0 shadow-md transition-opacity;
+    max-width: min(20rem, calc(100vw - 1.5rem));
+    white-space: normal;
+  }
+
+  .prose .shiki .glossary-definition,
+  .dark .prose .shiki .glossary-definition {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+
+  .prose .glossary-term:hover > .glossary-definition {
+    @apply visible opacity-100;
   }
 
   .prose h1 {

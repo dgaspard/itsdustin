@@ -13,6 +13,7 @@ interface Props {
   robots?: string;
   ogType?: "website" | "article";
   socialTitle?: string;
+  wide?: boolean;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   robots = CONFIG.seo.robots,
   ogType = "website",
   socialTitle,
+  wide = false,
 } = Astro.props;
 
 const pageTitle = title
@@ -162,7 +164,7 @@ const { baseFontSize } = CONFIG.typography;
     </div>
 
     <!-- Main content wrapper - matches template's z-10 container exactly -->
-    <div class="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+    <div class:list={["relative z-10 mx-auto py-12 pb-24 sm:py-24 px-6", wide ? "max-w-4xl" : "max-w-2xl"]}>
       <slot />
     </div>
 

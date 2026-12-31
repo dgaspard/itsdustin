@@ -59,6 +59,7 @@ const jsonLd = JSON.stringify({
   canonicalURL={shareUrl}
   ogType="article"
   socialTitle={title}
+  wide
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />
@@ -119,6 +120,33 @@ const jsonLd = JSON.stringify({
     </article>
 
     <script>
+      const placeGlossaryTooltip = (term: HTMLElement) => {
+        const tip = term.querySelector<HTMLElement>(".glossary-definition");
+        if (!tip) return;
+        const pad = 12;
+        const termRect = term.getBoundingClientRect();
+        tip.style.position = "fixed";
+        tip.style.right = "auto";
+        tip.style.bottom = "auto";
+        tip.style.transform = "none";
+        tip.style.left = `${termRect.left}px`;
+        tip.style.top = "0px";
+        const tipRect = tip.getBoundingClientRect();
+        let left = termRect.left;
+        let top = termRect.top - tipRect.height - 8;
+        if (top < pad) top = termRect.bottom + 8;
+        if (left + tipRect.width > window.innerWidth - pad) {
+          left = window.innerWidth - pad - tipRect.width;
+        }
+        if (left < pad) left = pad;
+        tip.style.left = `${left}px`;
+        tip.style.top = `${top}px`;
+      };
+
+      document.querySelectorAll<HTMLElement>(".glossary-term").forEach((term) => {
+        term.addEventListener("pointerenter", () => placeGlossaryTooltip(term));
+      });
+
       document.querySelectorAll<HTMLButtonElement>("[data-copy-code]").forEach((button) => {
         const copyIcon = button.querySelector('[data-icon="copy"]');
         const checkIcon = button.querySelector('[data-icon="check"]');
@@ -131,7 +159,10 @@ const jsonLd = JSON.stringify({
         let timer: ReturnType<typeof setTimeout> | undefined;
         button.addEventListener("click", async () => {
           // The highlighter fills empty lines with a single space.
-          const text = (button.closest("[data-code-block]")?.querySelector("code")?.textContent ?? "").replace(/^ $/gm, "");
+          const code = button.closest("[data-code-block]")?.querySelector("code");
+          const clone = code?.cloneNode(true) as HTMLElement | undefined;
+          clone?.querySelectorAll(".glossary-definition").forEach((node) => node.remove());
+          const text = (clone?.textContent ?? "").replace(/^ $/gm, "");
           try {
             await navigator.clipboard.writeText(text);
             setCopied(true);
@@ -146,7 +177,7 @@ const jsonLd = JSON.stringify({
 
     <CommentSection client:load slug={slug} />
 
-    <nav class="mt-12 pt-8 max-w-2xl">
+    <nav class="mt-12 pt-8">
       <div class="flex flex-col sm:flex-row justify-between gap-4">
         {
           previousPost ? (
