@@ -13,6 +13,7 @@ const blog = defineCollection({
     image: z.string().optional(),
     series: z.enum(["ai-security"]).optional(),
     seriesOrder: z.number().int().positive().optional(),
+    timing: z.string().optional(),
   }),
 });
 

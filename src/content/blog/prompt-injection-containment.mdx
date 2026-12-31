@@ -6,9 +6,8 @@ author: "Dustin Gaspard"
 summary: "No prompt reliably stops prompt injection. Build a small order assistant in Node.js that treats model output as untrusted and enforces permissions, limits, and approvals in application code."
 series: "ai-security"
 seriesOrder: 1
+timing: "About a 10-minute read. Following along and running the sample takes about 30 to 45 minutes."
 ---
-
-About a 10-minute read. Following along and running the sample takes about 30 to 45 minutes.
 
 An LLM application puts two kinds of text in the same context window: the instructions you wrote and the content everyone else wrote. The model reads both as one stream of tokens. Prompt injection is what happens when that outside content changes the model's behavior in a way you didn't intend.
 
@@ -229,7 +228,7 @@ This is where the security lives.
 - **Identity comes from the session.** The server established `session.userId` when the customer signed in. Nothing in the prompt can change it.
 - **Missing and forbidden look the same.** Both return `order not found`, so the response doesn't reveal which order IDs exist.
 - **The limit is cumulative.** A per-request cap of $25 allows any number of $20 refunds. Checking the running total bounds how much one order can refund without review.
-- **Every request is logged.** `handleRequest` records each proposal and its result in `audit` and appends the same entry to `audit.log`. A burst of denials for one user is a useful signal that something is steering the model.
+- **Every request is logged.** `execute` records each proposal and its result in `audit` and appends the same entry to `audit.log`. A burst of denials for one user is a useful signal that something is steering the model.
 
 The $25 figure is a business decision. Below it, you are accepting that a misled model can move money. Write that number down and have someone own it.
 
@@ -270,6 +269,8 @@ export async function handleRequest(session, message, attachment, model) {
 The server stores the action when it is proposed. The reviewer approves an ID, and the server runs what it stored. If the client or the model could resend the arguments along with an `approved` flag, the amount could change between review and execution.
 
 The review text is generated from the stored values. A summary written by the model could describe a different refund from the one about to run. The balance is checked again because other refunds may have landed while this one waited. A refund that no longer fits is refused, and its approval stays open in case the balance changes again. Every approval attempt is recorded in `audit` too.
+
+`handleRequest` is the entry point for a customer message. It records an invalid proposal, then passes a valid one to `execute`.
 
 `approve` is deliberately absent from the tool list. Expose it on a separate authenticated endpoint that the assistant can't call.
 

@@ -150,6 +150,7 @@ summary: "One-line description shown in the post list."
 image: "https://..."   # optional cover image
 series: "ai-security"  # optional, lists the post at /ai-security
 seriesOrder: 1         # optional position within the series
+timing: "About a 10-minute read."  # optional, shown under the byline
 ---
 
 Your content here. Full MDX - components, code blocks, everything.

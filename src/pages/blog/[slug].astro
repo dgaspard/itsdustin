@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { post, previousPost, nextPost } = Astro.props;
-const { title, publishedAt, updatedAt, author, summary, image } = post.data;
+const { title, publishedAt, updatedAt, author, summary, image, timing } = post.data;
 const slug = post.id;
 const shareUrl = `${CONFIG.site.url}/blog/${slug}`;
 const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
@@ -81,9 +81,14 @@ const jsonLd = JSON.stringify({
       >
         {title}
       </h1>
-      <p class="text-sm text-muted-foreground">
-        {author ?? DATA.name} · {formatDate(publishedAt)}
-      </p>
+      <div class="flex flex-col gap-1">
+        <p class="text-sm text-muted-foreground">
+          {author ?? DATA.name} · {formatDate(publishedAt)}
+        </p>
+        {timing ? (
+          <p class="text-sm text-muted-foreground">{timing}</p>
+        ) : null}
+      </div>
       {summary ? (
         <p class="text-base text-muted-foreground text-pretty">{summary}</p>
       ) : null}
